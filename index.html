@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Chemistry open book answers</title>
+<script>
+(function(){try{var t=localStorage.getItem('chemOB.theme');if(t){t=JSON.parse(t);}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+  --desk:#e7e2d6; --sheet:#fbf9f3; --ink:#1b1915; --ink-2:#4d4840; --rule:#2a2620; --hair:#cfc8b8;
+  --red:#8a2f1d; --red-soft:#f3e6df; --done:#2f5d3a; --done-soft:#e4ede3; --panel:#ffffff; --sel:#f1dca0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  --num:2.6rem; --gut:2.4rem;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --desk:#0f0e0d; --sheet:#1b1a17; --ink:#ece6da; --ink-2:#b9b1a2; --rule:#8d8577; --hair:#3d3a34;
+  --red:#eba58f; --red-soft:#3a241d; --done:#9fd3a8; --done-soft:#1f3324; --panel:#f6f4ee; --sel:#5b4a1c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.65;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--sel);color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+html{scrollbar-color:var(--hair) var(--desk)}
+button{font:inherit;color:inherit}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--desk);border-bottom:1px solid var(--hair)}
+.bar-in{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tabs{display:flex;gap:4px;margin-right:auto}
+.tab{font-family:var(--sans);font-size:16px;font-weight:600;padding:9px 14px;min-height:44px;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink-2);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--sheet);color:var(--ink);border-color:var(--hair)}
+.tab:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:8px}
+.count{font-family:var(--sans);font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
+.count b{color:var(--ink);font-weight:700}
+.tbtn{font-family:var(--sans);font-size:15px;font-weight:600;min-height:44px;min-width:44px;padding:8px 12px;border:1px solid var(--hair);border-radius:6px;background:var(--sheet);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tbtn:hover{border-color:var(--ink-2)}
+.tbtn svg{width:20px;height:20px;display:block}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .i-moon,[data-theme="light"] .i-sun{display:none}
+
+/* ---------- sheet ---------- */
+.sheet{max-width:1240px;margin:14px auto 60px;background:var(--sheet);padding:34px 30px 50px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.07)}
+[data-theme="dark"] .sheet{box-shadow:none;border:1px solid var(--hair)}
+.paper[hidden]{display:none}
+.ph{text-align:center;border-bottom:2px solid var(--rule);padding-bottom:14px;margin-bottom:10px}
+.ph h1{font-size:26px;line-height:1.3;letter-spacing:.06em;margin:0;font-weight:700;text-wrap:balance}
+.ph h2{font-size:21px;letter-spacing:.08em;margin:4px 0 0;font-weight:600}
+.ph-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:14px;padding-top:8px;font-size:18px;font-weight:600}
+.note{font-size:18px;font-style:italic;color:var(--ink-2);margin:10px 0 0}
+.sec{margin-top:40px}
+.sec-h{text-align:center;font-size:21px;letter-spacing:.1em;font-weight:700;margin:0 0 6px}
+.sec-i{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.sec-i b{font-weight:700}
+
+/* ---------- a question part ---------- */
+.qp{display:grid;grid-template-columns:var(--num) minmax(0,1fr) var(--gut) minmax(0,1fr);border-bottom:1px solid var(--hair);padding:20px 0 6px}
+.qn{grid-column:1;grid-row:1;font-weight:700;font-size:19px;line-height:1.55}
+.qa{grid-column:2;grid-row:1}
+.or{grid-column:3;grid-row:1;position:relative;display:flex;justify-content:center}
+.or::before{content:"";position:absolute;top:2px;bottom:0;left:50%;border-left:1px solid var(--rule)}
+.or span{position:relative;align-self:center;background:var(--sheet);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;padding:6px 0}
+.qb{grid-column:4;grid-row:1}
+.qc{font-size:19px;line-height:1.55;padding-right:2px}
+.qc p{margin:0 0 4px}
+.qc .ql{display:block;padding-left:1.4em;text-indent:-1.4em;margin:2px 0}
+.mk{display:block;text-align:right;font-weight:700;white-space:nowrap;margin-top:2px}
+.qt{border-collapse:collapse;font-size:17px;margin:6px 0;font-variant-numeric:tabular-nums}
+.qt th,.qt td{border:1px solid var(--hair);padding:2px 7px;text-align:center}
+.qt th{text-align:left;font-weight:600}
+.badge{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red);border:1px solid currentColor;border-radius:3px;padding:1px 6px;line-height:1.5;margin:0 0 6px;vertical-align:middle}
+.ctl{grid-column:2 / 5;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;background:var(--sheet);position:relative;z-index:1}
+.reveal{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px 8px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);cursor:pointer;font-family:var(--sans);font-size:16px;font-weight:600}
+.reveal svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.qp.open .reveal svg{transform:rotate(180deg)}
+.reveal:hover{background:var(--desk)}
+.done{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px 8px 10px;border:1px solid var(--hair);border-radius:8px;background:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink-2)}
+.done .box{width:24px;height:24px;border:2px solid currentColor;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
+.done .box svg{width:16px;height:16px;opacity:0}
+.done[aria-pressed="true"]{color:var(--done);background:var(--done-soft);border-color:var(--done)}
+.done[aria-pressed="true"] .box{background:var(--done);border-color:var(--done)}
+.done[aria-pressed="true"] .box svg{opacity:1;stroke:var(--sheet)}
+.qp.is-done .qn{color:var(--done)}
+
+/* ---------- answers ---------- */
+.acol,.vr{display:none}
+.qp.open .acol{display:block;animation:fadein .28s cubic-bezier(.2,.8,.2,1)}
+.qp.open .vr{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.aa{grid-column:2;grid-row:3}
+.vr{grid-column:3;grid-row:3;position:relative}
+.vr::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--rule)}
+.ab{grid-column:4;grid-row:3}
+.acol{padding:14px 2px 22px;min-width:0;overflow-wrap:break-word}
+.recwhy{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--red);background:var(--red-soft);border-radius:6px;padding:8px 10px;margin:0 0 10px}
+.recwhy .badge{margin:0 6px 0 0}
+.acol p.q{font-size:17px;font-style:italic;color:var(--ink-2);margin:0 0 10px}
+/* MCQ block */
+.qp.mcq .qa{grid-column:2 / 5}
+.qp.mcq .acol{grid-column:2 / 5}
+.mcql{margin:0;padding-left:1.8em}
+.mcql>li{margin:0 0 12px;padding-left:.2em}
+.mcql>li::marker{font-weight:700}
+.mcql p{margin:0}
+.opts{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 22px}
+.rx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 4px}
+.rx-c{font-size:13px}
+.rx-a{font-size:22px;line-height:.8}
+.qp.mcq .acol p{margin:6px 0}
+.qp.mcq .acol p.why{font-size:17px;color:var(--ink-2);margin:0 0 14px 1.6em}
+.pt{font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:12px 0 0;text-align:left}
+.pt b{color:var(--ink);font-weight:600}
+.pt span{display:inline-block;margin-right:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qc .qnote{display:block;font-size:16px;font-style:italic;color:var(--ink-2);margin:4px 0}
+.qc .qeq{display:block;margin:4px 0 4px 1em}
+.acol h3{font-size:19px;line-height:1.4;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--hair);color:var(--ink-2);font-weight:600;text-wrap:balance}
+.acol p{margin:8px 0}
+.acol .part{font-weight:700;margin:18px 0 4px}
+.acol ol,.acol ul{margin:6px 0;padding-left:1.5em}
+.acol li{margin:6px 0}
+.acol li::marker{color:var(--ink-2)}
+.acol .eq{margin:10px 0 10px .6em;padding-left:.7em;border-left:1px solid var(--hair);font-size:20px}
+.acol li .eq{margin-left:0}
+.acol .calc p{margin:4px 0 4px .6em}
+.acol .ans{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.acol u{text-underline-offset:3px;text-decoration-thickness:1px}
+.acol .cap{font-size:17px;color:var(--ink-2);margin-top:4px}
+.acol sub,.acol sup,.qc sub,.qc sup{font-size:70%;line-height:0}
+.tbl{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.acol table{border-collapse:collapse;font-size:19px;line-height:1.45;width:100%}
+.acol th,.acol td{border:1px solid var(--rule);padding:5px 6px;vertical-align:top;text-align:left;-webkit-hyphens:auto;hyphens:auto}
+.acol th{font-weight:700}
+.fig{margin:12px 0;cursor:zoom-in;position:relative}
+.acol svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--hair);border-radius:4px;padding:4px}
+.acol svg.small{max-width:380px}
+.acol svg.mid{max-width:560px}
+.acol svg.wide{max-width:700px}
+.mcq .acol{grid-column:2 / 5}
+.mcq .why2{font-size:18px;color:var(--ink-2)}
+.zhint{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink-2);margin-top:4px;background:none;border:0;padding:6px 0;cursor:pointer;min-height:32px}
+.zhint svg{width:16px;height:16px;background:none;border:0;padding:0;display:inline}
+
+/* zoom overlay */
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(10,9,8,.82);display:none;align-items:center;justify-content:center;padding:56px 10px 16px}
+.zoom.on{display:flex}
+.zoom-in{background:#fff;color:#000;max-width:1100px;width:100%;max-height:100%;overflow:auto;border-radius:6px;padding:10px;font-family:var(--serif);font-size:20px}
+.zoom-in svg{display:block;width:100%;height:auto;max-width:none!important;background:#fff}
+.zoom-in table{border-collapse:collapse;width:100%}
+.zoom-in th,.zoom-in td{border:1px solid #000;padding:6px 9px;text-align:left;vertical-align:top}
+.zoom-in sub,.zoom-in sup{font-size:70%;line-height:0}
+.zoom-x{position:fixed;top:8px;right:10px;z-index:51;background:#fff;color:#000;border:0;border-radius:999px;min-height:44px;padding:8px 16px;font-family:var(--sans);font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zoom-x svg{width:18px;height:18px}
+
+/* ---------- narrow screens: stack ---------- */
+@media (max-width:900px){
+  .sheet{margin:0 auto 40px;padding:24px 16px 40px;box-shadow:none}
+  :root{--num:2.2rem;--gut:2rem}
+  .acol table{font-size:17px}
+  .acol th,.acol td{padding:4px 5px}
+}
+@media (max-width:640px){
+  body{font-size:19px}
+  .qp{grid-template-columns:minmax(0,1fr)}
+  .qp>*{grid-column:1 !important;grid-row:auto !important}
+  .qn{font-size:19px}
+  .or{padding:8px 0}
+  .or::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:1px solid var(--rule)}
+  .or span{padding:0 10px}
+  .vr{height:0;border-top:1px dashed var(--rule);margin:0}
+  .vr::before{display:none}
+  .ctl{margin-top:14px}
+  .bar-in{padding:6px 10px;gap:6px}
+  .tab{padding:8px 9px;font-size:15px}
+  .tab .long{display:none}
+  .tabs{margin-right:auto}
+  .tools{gap:4px}
+  .count{font-size:14px;padding:0 2px}
+  .tbtn{padding:8px 9px}
+  .tbtn .lbl{display:none}
+  .ph h1{font-size:22px}
+  .ph h2{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bar,.ctl,.zhint{display:none}.acol{display:block!important}.sheet{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+ <div class="bar-in">
+  <div class="tabs" role="tablist" aria-label="Paper">
+   <button class="tab" role="tab" id="tab-sendup" data-paper="sendup" aria-controls="p-sendup" aria-selected="true">Send-up<span class="long"> paper</span></button>
+   <button class="tab" role="tab" id="tab-annualb" data-paper="annualb" aria-controls="p-annualb" aria-selected="false">Annual<span class="long"> paper</span> B</button>
+  </div>
+  <div class="tools">
+   <span class="count" id="count" aria-live="polite"><b>0</b> / 13 copied</span>
+   <button class="tbtn" id="allbtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5 5 5-5"/></svg><span class="lbl">Open all</span></button>
+   <button class="tbtn" id="themebtn" type="button" aria-label="Switch to dark mode"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+ </div>
+</div>
+
+<main class="sheet">
+
+<!-- ======================================================= SEND-UP PAPER -->
+<section class="paper" id="p-sendup" data-paper="sendup" role="tabpanel" aria-labelledby="tab-sendup">
+<header class="ph">
+ <h1>CHEMISTRY SSC-II</h1>
+ <h2>SEND-UP PAPER (2026-27)</h2>
+ <div class="ph-row"><span>Time allowed: 2.40 hours</span><span>Total Marks: 48</span></div>
+ <p class="note">Note: Answer all parts from Section 'B' and all questions from Section 'C'. Write your answers neatly and legibly.</p>
+ <p class="note">(Section A multiple-choice pages were not photographed.)</p>
+</header>
+
+<section class="sec">
+<h3 class="sec-h">SECTION - B (Marks 30)</h3>
+<p class="sec-i"><span><b>Q.2</b> Attempt all parts from the following. All parts carry equal marks.</span><span>(10 x 3 = 30)</span></p>
+
+<!-- Q2 i -->
+<article class="qp" data-id="q2-i">
+ <div class="qn">i.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>Molten lead(II) chloride is electrolysed using graphite electrodes. Name the product formed at each electrode and describe one observation made at each electrode.</p><span class="mk">[1+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>Water boils at about 90 &deg;C at the top of a high mountain but at 100 &deg;C at sea level. Explain this in terms of external pressure. How does a decrease in external pressure affect the rate of evaporation?</p><span class="mk">[2+1]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>every mark is a fixed fact (two products, two observations) that the checker can tick at a glance.</p>
+<h3>First side: Electrolysis of molten lead(II) chloride &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Products [1]</p>
+<ul>
+<li>At the <u>cathode (&minus;)</u>: <b><u>lead (Pb)</u></b></li>
+<li>At the <u>anode (+)</u>: <b><u>chlorine gas (Cl<sub>2</sub>)</u></b></li>
+</ul>
+
+<p class="part">Part 2: Observations [2]</p>
+<p><u>At the cathode (&minus;):</u> The positive lead ions (Pb<sup>2+</sup>) move to the cathode. Each lead ion receives two electrons and becomes a lead atom (reduction):</p>
+<p class="eq">Pb<sup>2+</sup>(l) + 2e<sup>&minus;</sup> &rarr; Pb(s)</p>
+<p><b>Observation:</b> a <b><u>silvery bead of lead</u></b> collects on the cathode and eventually drops off it.</p>
+<p><u>At the anode (+):</u> The negative chloride ions (Cl<sup>&minus;</sup>) move to the anode. Each chloride ion gives up an electron, and the atoms pair up to form molecules (oxidation):</p>
+<p class="eq">2Cl<sup>&minus;</sup>(l) &rarr; Cl<sub>2</sub>(g) + 2e<sup>&minus;</sup></p>
+<p><b>Observation:</b> <b><u>greenish-yellow chlorine gas bubbles off</u></b> at the anode (it has a choking smell).</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Boiling point on a mountain &nbsp;[2+1]</h3>
+
+<p class="part">Part 1: Explanation [2]</p>
+<p>The <u>boiling point</u> is the temperature at which a liquid turns into gas. This happens when the <b><u>vapour pressure of the liquid becomes equal to the external pressure</u></b> around it.</p>
+<p>At <u>sea level</u> the external (atmospheric) pressure is high, 1 atm (760 mmHg). Water must be heated to <b>100 &deg;C</b> before its vapour pressure rises to equal this pressure.</p>
+<p>At the <u>top of a high mountain</u> there are fewer air molecules above, so the <b><u>external pressure is lower</u></b>. Less heat is needed for the vapour pressure to equal the reduced pressure, so water boils at a <b>lower temperature, about 90 &deg;C</b>.</p>
+
+<p class="part">Part 2: Effect on evaporation [1]</p>
+<p>A decrease in external pressure <b><u>increases the rate of evaporation</u></b>, because lower external pressure makes it easier for molecules at the surface to escape into the vapour phase. (Higher external pressure pushes the liquid molecules closer together and slows evaporation.)</p>
+ </div>
+</article>
+
+<!-- Q2 ii -->
+<article class="qp" data-id="q2-ii">
+ <div class="qn">ii.</div>
+ <div class="qc qa"><p>Using kinetic particle theory, explain why a medicine given by injection into the bloodstream starts working sooner than the same medicine taken as a tablet. Why is the rate of diffusion of a medicine important while deciding its dose?</p><span class="mk">[2+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Draw a labelled diagram of an electrolytic cell for molten sodium chloride. Show the anode (+), cathode (-), electrolyte and the direction of flow of electrons in the external circuit. How is charge carried through the electrolyte?</p><span class="mk">[2+1]</span></div>
+ <div class="acol aa">
+<h3>First side: Injection vs tablet (diffusion of medicines) &nbsp;[2+1]</h3>
+
+<p class="part">Part 1: Injection works sooner [2]</p>
+<p>According to the <u>kinetic particle theory</u>, particles are in <b>constant, random motion</b>. This motion allows drug molecules to <b><u>diffuse from a higher concentration</u></b> (where the medicine is given) <b><u>to a lower concentration</u></b> (the target tissues or cells).</p>
+<p><u>Injection:</u> the medicine is put <b>directly into the bloodstream</b> at a high concentration. The blood carries it round the body and it diffuses to the target cells at once, so it <b>starts working quickly</b>.</p>
+<p><u>Tablet:</u> the tablet must first <b>dissolve in the stomach</b>; then its particles must diffuse through the stomach and gut wall into the blood, and only then to the target cells. These extra steps take time, so a tablet <b>starts working later</b>.</p>
+
+<p class="part">Part 2: Diffusion rate and dose [1]</p>
+<p>The rate of diffusion decides <b>how quickly and how much</b> of the medicine reaches the target. A faster diffusion rate gives faster relief; a slower rate delays the effect. So the <b><u>dose is chosen to match the diffusion rate</u></b>: enough to reach a working level in time, but not so much that it becomes harmful. (e.g. rapid-acting insulin diffuses quickly for an immediate effect; long-acting insulin diffuses slowly for a steady effect.)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>the marks go to labels the checker can see on the drawing, and the last part is one fixed sentence.</p>
+<h3>OR side: Electrolytic cell for molten sodium chloride &nbsp;[2+1]</h3>
+
+<p class="part">Part 1: Labelled diagram [2]</p>
+<svg class="mid" viewBox="0 0 660 450" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="17">
+  <defs><marker id="s-arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <!-- battery -->
+  <line x1="295" y1="38" x2="295" y2="82" stroke="#000" stroke-width="3"/>
+  <line x1="315" y1="50" x2="315" y2="70" stroke="#000" stroke-width="6"/>
+  <text x="283" y="30" text-anchor="middle" font-size="20">+</text>
+  <text x="327" y="30" text-anchor="middle" font-size="22">&#8722;</text>
+  <text x="305" y="104" text-anchor="middle">battery</text>
+  <!-- wires -->
+  <polyline points="295,60 180,60 180,150" fill="none" stroke="#000" stroke-width="2"/>
+  <polyline points="315,60 440,60 440,150" fill="none" stroke="#000" stroke-width="2"/>
+  <!-- electron arrows -->
+  <line x1="180" y1="135" x2="180" y2="92" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <text x="160" y="118" text-anchor="middle">e&#8315;</text>
+  <line x1="205" y1="60" x2="262" y2="60" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <text x="233" y="48" text-anchor="middle">e&#8315;</text>
+  <line x1="345" y1="60" x2="405" y2="60" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <text x="375" y="48" text-anchor="middle">e&#8315;</text>
+  <line x1="440" y1="85" x2="440" y2="130" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <text x="460" y="112" text-anchor="middle">e&#8315;</text>
+  <!-- vessel -->
+  <polyline points="120,185 120,360 500,360 500,185" fill="none" stroke="#000" stroke-width="3"/>
+  <line x1="122" y1="210" x2="498" y2="210" stroke="#000" stroke-width="1" stroke-dasharray="6,4"/>
+  <!-- electrodes -->
+  <rect x="170" y="150" width="20" height="180" fill="#fff" stroke="#000" stroke-width="2"/>
+  <rect x="430" y="150" width="20" height="180" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="165" y="140" text-anchor="end">anode (+)</text>
+  <text x="455" y="140" text-anchor="start">cathode (&#8722;)</text>
+  <!-- chlorine bubbles -->
+  <circle cx="200" cy="230" r="5" fill="none" stroke="#000"/>
+  <circle cx="204" cy="252" r="5" fill="none" stroke="#000"/>
+  <circle cx="199" cy="274" r="5" fill="none" stroke="#000"/>
+  <text x="214" y="240" text-anchor="start">chlorine gas (Cl&#8322;)</text>
+  <!-- sodium -->
+  <text x="398" y="320" text-anchor="end">sodium (Na)</text>
+  <line x1="402" y1="314" x2="428" y2="314" stroke="#000" stroke-width="1"/>
+  <!-- ions -->
+  <text x="292" y="286" text-anchor="middle">Cl&#8315;</text>
+  <line x1="275" y1="280" x2="222" y2="280" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <text x="335" y="286" text-anchor="middle">Na&#8314;</text>
+  <line x1="352" y1="280" x2="415" y2="280" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <!-- electrolyte label -->
+  <line x1="508" y1="262" x2="480" y2="290" stroke="#000" stroke-width="1"/>
+  <text x="512" y="240" text-anchor="start">electrolyte:</text>
+  <text x="512" y="262" text-anchor="start">molten sodium</text>
+  <text x="512" y="284" text-anchor="start">chloride</text>
+  <text x="512" y="306" text-anchor="start">(Na&#8314; and Cl&#8315; ions)</text>
+  <!-- heat -->
+  <line x1="250" y1="405" x2="250" y2="370" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <line x1="310" y1="405" x2="310" y2="370" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <line x1="370" y1="405" x2="370" y2="370" stroke="#000" stroke-width="2" marker-end="url(#s-arA)"/>
+  <text x="310" y="432" text-anchor="middle">heat</text>
+</svg>
+<p class="cap">Electrons (e<sup>&minus;</sup>) flow in the external circuit <b><u>from the anode, through the battery, to the cathode</u></b>.</p>
+<p>At the cathode: Na<sup>+</sup>(l) + e<sup>&minus;</sup> &rarr; Na(l) &nbsp;&nbsp; At the anode: 2Cl<sup>&minus;</sup>(l) &rarr; Cl<sub>2</sub>(g) + 2e<sup>&minus;</sup></p>
+
+<p class="part">Part 2: How charge is carried through the electrolyte [1]</p>
+<p>Charge is carried through the electrolyte by <b><u>moving ions, not electrons</u></b>: the positive Na<sup>+</sup> ions move to the cathode (&minus;) and the negative Cl<sup>&minus;</sup> ions move to the anode (+). The moving ions carry the current.</p>
+ </div>
+</article>
+
+<!-- Q2 iii -->
+<article class="qp" data-id="q2-iii">
+ <div class="qn">iii.</div>
+ <div class="qc qa"><p>Wet clothes left in the sun dry at 30 &deg;C, but water in a kettle must be heated to 100 &deg;C before bubbles form throughout it. Using this example, give three differences between evaporation and boiling.</p><span class="mk">[1.5+1.5]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Apart from producing water as the only product, give one more advantage and two disadvantages of using hydrogen-oxygen fuel cells instead of petrol engines in vehicles.</p><span class="mk">[1+1+1]</span></div>
+ <div class="acol aa">
+<h3>First side: Evaporation vs boiling (wet clothes and kettle) &nbsp;[1.5+1.5]</h3>
+<table>
+<tr><th>Point</th><th>Evaporation (wet clothes drying at 30 &deg;C)</th><th>Boiling (water in the kettle at 100 &deg;C)</th></tr>
+<tr><td>1. Temperature</td><td>Happens at <b><u>any temperature</u></b>; the clothes dry at only 30 &deg;C.</td><td>Happens only at the <b><u>boiling point</u></b>; the kettle water must reach 100 &deg;C.</td></tr>
+<tr><td>2. Place</td><td>Happens only at the <b><u>surface</u></b> of the liquid; water molecules escape only from the surface of the clothes.</td><td>Happens <b><u>throughout the whole liquid</u></b>; vapour forms all through the water in the kettle.</td></tr>
+<tr><td>3. Bubbles</td><td><b><u>No bubbles</u></b> form on the drying clothes.</td><td><b><u>Bubbles</u></b> of vapour form throughout the water and rise to the surface.</td></tr>
+<tr><td>4. Rate (extra)</td><td>A <u>slow</u> process; the clothes take hours to dry.</td><td>A <u>fast</u> process once 100 &deg;C is reached.</td></tr>
+</table>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>three short one-line facts; nothing to explain or draw.</p>
+<h3>OR side: Hydrogen-oxygen fuel cells vs petrol engines &nbsp;[1+1+1]</h3>
+
+<p class="part">Advantage [1]</p>
+<p><b><u>Higher efficiency:</u></b> fuel cells are highly efficient in converting chemical energy to electrical energy, so a greater proportion of the fuel's energy is used to power the vehicle. Petrol engines lose much energy as heat during combustion.</p>
+<p>(Other accepted advantages: fuel cells operate quietly; hydrogen can be produced from renewable sources such as water and biomass, while petrol comes from fossil fuels, which are finite.)</p>
+
+<p class="part">Disadvantage 1 [1]</p>
+<p><b><u>Storing hydrogen is difficult:</u></b> it requires high pressure or low temperature, posing safety and logistical challenges. Petrol is easy to store and transport.</p>
+
+<p class="part">Disadvantage 2 [1]</p>
+<p><b><u>Limited hydrogen refuelling stations:</u></b> there is little hydrogen refuelling infrastructure, so fuel cell vehicles are less convenient; petrol stations are already in place everywhere.</p>
+<p>(Other accepted disadvantage: higher initial cost of fuel cell vehicles and hydrogen production equipment.)</p>
+ </div>
+</article>
+
+<!-- Q2 iv -->
+<article class="qp" data-id="q2-iv">
+ <div class="qn">iv.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>Predict the products formed at the anode and the cathode when the following are electrolysed using inert electrodes:</p><span class="ql">(a) concentrated aqueous potassium chloride</span><span class="ql">(b) dilute aqueous potassium chloride</span><span class="mk">[1.5+1.5]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>Name and draw the displayed formula of the ester that can be made from methanol and propanoic acid. Also name the alcohol and the carboxylic acid needed to make ethyl methanoate.</p><span class="mk">[1+2]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>no drawing; each electrode has one fixed product with a short half-equation.</p>
+<h3>First side: Electrolysis of aqueous potassium chloride (inert electrodes) &nbsp;[1.5+1.5]</h3>
+<p>Ions present: K<sup>+</sup> and Cl<sup>&minus;</sup> (from potassium chloride), H<sup>+</sup> and OH<sup>&minus;</sup> (from water). Inert electrodes = graphite or platinum.</p>
+
+<p class="part">(a) Concentrated aqueous potassium chloride [1.5]</p>
+<ul>
+<li><u>Cathode (&minus;):</u> <b><u>hydrogen gas</u></b>. Potassium is more reactive than hydrogen, so H<sup>+</sup> ions accept electrons and K<sup>+</sup> stays in solution.
+<div class="eq">2H<sup>+</sup>(aq) + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub>(g)</div></li>
+<li><u>Anode (+):</u> <b><u>chlorine gas</u></b>. The solution has many Cl<sup>&minus;</sup> ions, which release electrons more readily than OH<sup>&minus;</sup> ions.
+<div class="eq">2Cl<sup>&minus;</sup>(aq) &rarr; Cl<sub>2</sub>(g) + 2e<sup>&minus;</sup></div></li>
+</ul>
+
+<p class="part">(b) Dilute aqueous potassium chloride [1.5]</p>
+<ul>
+<li><u>Cathode (&minus;):</u> <b><u>hydrogen gas</u></b>, just as before.
+<div class="eq">4H<sup>+</sup>(aq) + 4e<sup>&minus;</sup> &rarr; 2H<sub>2</sub>(g)</div></li>
+<li><u>Anode (+):</u> <b><u>oxygen gas</u></b>. Because of the low concentration of Cl<sup>&minus;</sup> ions, OH<sup>&minus;</sup> ions give up electrons.
+<div class="eq">4OH<sup>&minus;</sup>(aq) &rarr; O<sub>2</sub>(g) + 2H<sub>2</sub>O(l) + 4e<sup>&minus;</sup></div></li>
+</ul>
+<p>(Overall, in the dilute solution water is decomposed and potassium chloride remains.)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Esters - methyl propanoate and ethyl methanoate &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Ester from methanol and propanoic acid [1]</p>
+<p>Name: <b><u>methyl propanoate</u></b> (CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>, C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>)</p>
+<p class="eq">CH<sub>3</sub>CH<sub>2</sub>COOH + CH<sub>3</sub>OH &#8652; CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub> + H<sub>2</sub>O &nbsp; (conc. H<sub>2</sub>SO<sub>4</sub> catalyst, heat)</p>
+<p>Displayed formula of methyl propanoate:</p>
+<svg class="small" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="42" y1="90" x2="68" y2="90"/><line x1="92" y1="90" x2="118" y2="90"/><line x1="142" y1="90" x2="168" y2="90"/>
+    <line x1="192" y1="90" x2="218" y2="90"/><line x1="242" y1="90" x2="268" y2="90"/><line x1="292" y1="90" x2="318" y2="90"/>
+    <line x1="80" y1="52" x2="80" y2="78"/><line x1="80" y1="102" x2="80" y2="128"/>
+    <line x1="130" y1="52" x2="130" y2="78"/><line x1="130" y1="102" x2="130" y2="128"/>
+    <line x1="176" y1="52" x2="176" y2="78"/><line x1="184" y1="52" x2="184" y2="78"/>
+    <line x1="280" y1="52" x2="280" y2="78"/><line x1="280" y1="102" x2="280" y2="128"/>
+  </g>
+  <text x="30" y="90">H</text><text x="80" y="90">C</text><text x="130" y="90">C</text><text x="180" y="90">C</text>
+  <text x="230" y="90">O</text><text x="280" y="90">C</text><text x="330" y="90">H</text>
+  <text x="80" y="40">H</text><text x="80" y="140">H</text><text x="130" y="40">H</text><text x="130" y="140">H</text>
+  <text x="180" y="40">O</text><text x="280" y="40">H</text><text x="280" y="140">H</text>
+</svg>
+
+<p class="part">Part 2: To make ethyl methanoate [2]</p>
+<ul>
+<li>Alcohol: <b><u>ethanol</u></b>, C<sub>2</sub>H<sub>5</sub>OH</li>
+<li>Carboxylic acid: <b><u>methanoic acid</u></b>, HCOOH</li>
+</ul>
+<p class="eq">HCOOH + C<sub>2</sub>H<sub>5</sub>OH &#8652; HCOOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O &nbsp; (conc. H<sub>2</sub>SO<sub>4</sub> catalyst, heat)</p>
+<p>methanoic acid + ethanol &#8652; ethyl methanoate + water</p>
+ </div>
+</article>
+
+<!-- Q2 v -->
+<article class="qp" data-id="q2-v">
+ <div class="qn">v.</div>
+ <div class="qc qa"><p>Marble chips (calcium carbonate) react with dilute hydrochloric acid in an open flask placed on a balance. Name three physical parameters that change during this reaction and can be used to follow its rate. State how each one changes.</p><span class="mk">[1+1+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>For the Contact process:</p><span class="ql">(a) state the sources of sulphur dioxide and oxygen</span><span class="ql">(b) write the balanced equation for the conversion of SO<sub>2</sub> into SO<sub>3</sub></span><span class="ql">(c) state the typical temperature, pressure and catalyst for this conversion</span><span class="mk">[1+1+1]</span></div>
+ <div class="acol aa">
+<h3>First side: Marble chips + dilute hydrochloric acid on a balance &nbsp;[1+1+1]</h3>
+<p class="eq">CaCO<sub>3</sub>(s) + 2HCl(aq) &rarr; CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</p>
+<ol>
+<li><b><u>Mass</u></b> - the mass of the flask and its contents <b>decreases</b>, because carbon dioxide gas escapes into the air. It is read on the balance; it falls quickly at first, then more slowly, and stops changing when the reaction ends.</li>
+<li><b><u>Volume of gas formed</u></b> - the volume of carbon dioxide <b>increases</b>, quickly at first and then more slowly, until it stops. It is measured with a gas syringe.</li>
+<li><b><u>Temperature</u></b> - the temperature <b>rises</b> slightly, because the reaction gives out heat. It is measured with a thermometer.</li>
+</ol>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>pure recall of fixed facts and numbers; one standard equation.</p>
+<h3>OR side: The Contact process &nbsp;[1+1+1]</h3>
+
+<p class="part">(a) Sources of sulphur dioxide and oxygen [1]</p>
+<ul>
+<li>Sulphur dioxide: by <b><u>burning sulphur</u></b> (or sulphur-containing compounds) in air:
+<div class="eq">S(s) + O<sub>2</sub>(g) &rarr; SO<sub>2</sub>(g)</div>
+or by <b><u>roasting sulphide ores</u></b>, e.g. pyrite, heated in oxygen:
+<div class="eq">4FeS<sub>2</sub>(s) + 11O<sub>2</sub>(g) &rarr; 2Fe<sub>2</sub>O<sub>3</sub>(s) + 8SO<sub>2</sub>(g)</div></li>
+<li>Oxygen: from the <b><u>air</u></b> (about 21% oxygen).</li>
+</ul>
+
+<p class="part">(b) Equation for SO<sub>2</sub> &rarr; SO<sub>3</sub> [1]</p>
+<p class="eq"><b>2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</b> &nbsp;&nbsp; &Delta;H = &minus;197 kJ mol<sup>&minus;1</sup></p>
+
+<p class="part">(c) Typical conditions [1]</p>
+<ul>
+<li>Temperature: <b><u>450 &deg;C</u></b> (range 450-550 &deg;C)</li>
+<li>Pressure: <b><u>2 atm (200 kPa)</u></b></li>
+<li>Catalyst: <b><u>vanadium(V) oxide, V<sub>2</sub>O<sub>5</sub></u></b></li>
+</ul>
+ </div>
+</article>
+
+<!-- Q2 vi -->
+<article class="qp" data-id="q2-vi">
+ <div class="qn">vi.</div>
+ <div class="qc qa"><p>Explain how knowledge of chemical kinetics helps the food industry decide the ideal time to harvest fruits and vegetables and to transport them to the market. Give one way in which spoilage can be slowed down during transportation.</p><span class="mk">[2+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Explain why:</p><span class="ql">(a) Potassium bromide is a solid with a high melting point at STP.</span><span class="ql">(b) Solid potassium bromide does not conduct electricity but its molten and aqueous forms do.</span><span class="mk">[1.5+1.5]</span></div>
+ <div class="acol aa">
+<h3>First side: Chemical kinetics in the food industry &nbsp;[2+1]</h3>
+
+<p class="part">Part 1: Harvesting and transport times [2]</p>
+<p><u>Chemical kinetics</u> is the study of the <b>rates of chemical reactions</b> and the factors that influence these rates.</p>
+<ul>
+<li><b><u>Harvesting:</u></b> by knowing the <b>rate of ripening</b>, farmers harvest produce at the ideal time, so that it reaches consumers at <b>peak freshness and nutritional value</b>. For example, bananas ripen faster because they release ethylene gas (green &rarr; yellow &rarr; brown &rarr; black); knowing this rate tells farmers when to harvest them.</li>
+<li><b><u>Transport:</u></b> after harvest, produce spoils because of biochemical reactions, and nutrients such as vitamin C break down. Knowing the <b>rates of spoilage and nutrient loss</b> lets the industry time transport so produce reaches the market before it spoils. This reduces food waste, especially for perishable items like strawberries, and lets farmers reach markets further away.</li>
+</ul>
+
+<p class="part">Part 2: One way to slow spoilage in transport [1]</p>
+<p><b><u>Keep the produce at a low (optimal) temperature and controlled humidity</u></b>, e.g. in refrigerated trucks. A low temperature slows down the spoilage reactions (for example, the browning of apples by oxidation).</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>two standard reasons (strong ionic bonds, mobile ions) that the checker expects word for word.</p>
+<h3>OR side: Properties of potassium bromide &nbsp;[1.5+1.5]</h3>
+
+<p class="part">(a) Solid with a high melting point at STP [1.5]</p>
+<p>Potassium bromide is a <u>salt</u>: an ionic compound made of K<sup>+</sup> and Br<sup>&minus;</sup> ions held together by <b><u>strong electrostatic forces of attraction (ionic bonds)</u></b>.</p>
+<ul>
+<li>It is a <b>solid at STP</b> because its ions are arranged in a <b><u>tightly packed lattice structure</u></b>, which keeps the ions fixed in place.</li>
+<li>It has a <b>high melting point</b> because <b><u>breaking the strong ionic bonds</u></b> between the many ions in the lattice <b>needs a large amount of heat energy</b>.</li>
+</ul>
+
+<p class="part">(b) Conductivity [1.5]</p>
+<ul>
+<li><u>Solid KBr does not conduct:</u> its ions are <b>fixed in the lattice</b> and are <b>not free to move</b>, so they cannot carry charge.</li>
+<li><u>Molten KBr conducts:</u> on melting, the ions become <b><u>free to move (mobile ions)</u></b>.</li>
+<li><u>Aqueous KBr conducts:</u> on dissolving, it dissociates into ions that are free to move: &nbsp;KBr &rarr; K<sup>+</sup>(aq) + Br<sup>&minus;</sup>(aq)</li>
+<li>The <b>moving ions carry the electric charge</b>: K<sup>+</sup> moves to the cathode and Br<sup>&minus;</sup> moves to the anode.</li>
+</ul>
+ </div>
+</article>
+
+<!-- Q2 vii -->
+<article class="qp" data-id="q2-vii">
+ <div class="qn">vii.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>What is PAN? Name the substances in the atmosphere that react to form it and state the type of smog of which it is a component.</p><span class="mk">[1+1+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>Draw the structural (condensed) formula and the displayed formula of:</p><span class="ql">(a) propan-2-ol</span><span class="ql">(b) but-1-ene</span><span class="ql">(c) propanoic acid</span><span class="mk">[1+1+1]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>three one-line answers; no drawings.</p>
+<h3>First side: PAN &nbsp;[1+1+1]</h3>
+
+<p class="part">What is PAN? [1]</p>
+<p>PAN is <b><u>peroxyacetyl nitrate</u></b>, an air pollutant. It is a <u>secondary pollutant</u>, formed in the atmosphere from the reaction of primary pollutants. It is a powerful oxidant that irritates the eyes (makes them tear) and harms respiratory health.</p>
+
+<p class="part">Substances that react to form it [1]</p>
+<p>Atmospheric <b><u>oxides of nitrogen (NO and NO<sub>2</sub>)</u></b> react with <b><u>unburned hydrocarbons</u></b> (volatile organic compounds, VOCs) in sunlight to form PAN. The nitrogen oxides come mainly from vehicle exhaust, industrial processes and burning fossil fuels.</p>
+
+<p class="part">Type of smog [1]</p>
+<p>PAN is a component of <b><u>photochemical smog</u></b> (along with ozone and aldehydes).</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Structural (condensed) and displayed formulas &nbsp;[1+1+1]</h3>
+
+<p class="part">(a) Propan-2-ol [1]</p>
+<p>Condensed: <b>CH<sub>3</sub>-CH(OH)-CH<sub>3</sub></b> &nbsp; (C<sub>3</sub>H<sub>8</sub>O)</p>
+<svg class="small" viewBox="0 0 260 210" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="42" y1="90" x2="68" y2="90"/><line x1="92" y1="90" x2="118" y2="90"/><line x1="142" y1="90" x2="168" y2="90"/><line x1="192" y1="90" x2="218" y2="90"/>
+    <line x1="80" y1="52" x2="80" y2="78"/><line x1="80" y1="102" x2="80" y2="128"/>
+    <line x1="130" y1="52" x2="130" y2="78"/><line x1="130" y1="102" x2="130" y2="128"/><line x1="130" y1="152" x2="130" y2="178"/>
+    <line x1="180" y1="52" x2="180" y2="78"/><line x1="180" y1="102" x2="180" y2="128"/>
+  </g>
+  <text x="30" y="90">H</text><text x="80" y="90">C</text><text x="130" y="90">C</text><text x="180" y="90">C</text><text x="230" y="90">H</text>
+  <text x="80" y="40">H</text><text x="80" y="140">H</text><text x="130" y="40">H</text><text x="130" y="140">O</text><text x="130" y="190">H</text>
+  <text x="180" y="40">H</text><text x="180" y="140">H</text>
+</svg>
+
+<p class="part">(b) But-1-ene [1]</p>
+<p>Condensed: <b>CH<sub>2</sub>=CH-CH<sub>2</sub>-CH<sub>3</sub></b> &nbsp; (C<sub>4</sub>H<sub>8</sub>)</p>
+<svg class="small" viewBox="0 0 310 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="53" y1="85" x2="87" y2="85"/><line x1="53" y1="95" x2="87" y2="95"/>
+    <line x1="113" y1="90" x2="147" y2="90"/><line x1="173" y1="90" x2="207" y2="90"/><line x1="233" y1="90" x2="267" y2="90"/>
+    <line x1="40" y1="52" x2="40" y2="78"/><line x1="40" y1="102" x2="40" y2="128"/>
+    <line x1="100" y1="52" x2="100" y2="78"/>
+    <line x1="160" y1="52" x2="160" y2="78"/><line x1="160" y1="102" x2="160" y2="128"/>
+    <line x1="220" y1="52" x2="220" y2="78"/><line x1="220" y1="102" x2="220" y2="128"/>
+  </g>
+  <text x="40" y="90">C</text><text x="100" y="90">C</text><text x="160" y="90">C</text><text x="220" y="90">C</text><text x="280" y="90">H</text>
+  <text x="40" y="40">H</text><text x="40" y="140">H</text><text x="100" y="40">H</text>
+  <text x="160" y="40">H</text><text x="160" y="140">H</text><text x="220" y="40">H</text><text x="220" y="140">H</text>
+</svg>
+
+<p class="part">(c) Propanoic acid [1]</p>
+<p>Condensed: <b>CH<sub>3</sub>-CH<sub>2</sub>-COOH</b> &nbsp; (C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>)</p>
+<svg class="small" viewBox="0 0 310 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="42" y1="90" x2="68" y2="90"/><line x1="92" y1="90" x2="118" y2="90"/><line x1="142" y1="90" x2="168" y2="90"/>
+    <line x1="192" y1="90" x2="218" y2="90"/><line x1="242" y1="90" x2="268" y2="90"/>
+    <line x1="80" y1="52" x2="80" y2="78"/><line x1="80" y1="102" x2="80" y2="128"/>
+    <line x1="130" y1="52" x2="130" y2="78"/><line x1="130" y1="102" x2="130" y2="128"/>
+    <line x1="176" y1="52" x2="176" y2="78"/><line x1="184" y1="52" x2="184" y2="78"/>
+  </g>
+  <text x="30" y="90">H</text><text x="80" y="90">C</text><text x="130" y="90">C</text><text x="180" y="90">C</text><text x="230" y="90">O</text><text x="280" y="90">H</text>
+  <text x="80" y="40">H</text><text x="80" y="140">H</text><text x="130" y="40">H</text><text x="130" y="140">H</text><text x="180" y="40">O</text>
+</svg>
+ </div>
+</article>
+
+<!-- Q2 viii -->
+<article class="qp" data-id="q2-viii">
+ <div class="qn">viii.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>Three metals X, Y and Z were tested. X reacts vigorously with cold water. Y does not react with cold water but reacts with steam. Z does not react with steam or with dilute acids.</p><span class="ql">(a) Arrange X, Y and Z in decreasing order of reactivity.</span><span class="ql">(b) Suggest one possible metal for each.</span><span class="ql">(c) Write a balanced equation for the reaction of metal Y with steam.</span><span class="mk">[1+1+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>The volume of CO<sub>2</sub> gas given off in a reaction was recorded:</p><table class="qt"><tr><th>Time (s):</th><td>0</td><td>30</td><td>60</td><td>90</td><td>120</td><td>150</td></tr><tr><th>Volume of CO<sub>2</sub> (cm<sup>3</sup>):</th><td>0</td><td>24</td><td>40</td><td>50</td><td>54</td><td>54</td></tr></table><span class="ql">(a) In which time interval is the rate fastest?</span><span class="ql">(b) At what time does the reaction stop?</span><span class="ql">(c) Calculate the average rate of reaction in the first 60 s.</span><span class="mk">[1.5+1.5]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>three short fixed answers and one easy equation.</p>
+<h3>First side: Metals X, Y and Z &nbsp;[1+1+1]</h3>
+
+<p class="part">(a) Decreasing order of reactivity [1]</p>
+<p class="ans">X &gt; Y &gt; Z</p>
+<p>(X reacts even with cold water; Y needs steam; Z reacts with neither steam nor dilute acids.)</p>
+
+<p class="part">(b) Possible metals [1]</p>
+<ul>
+<li>X = <b><u>sodium</u></b> (or potassium)</li>
+<li>Y = <b><u>magnesium</u></b> (or zinc / iron)</li>
+<li>Z = <b><u>copper</u></b> (or silver / gold)</li>
+</ul>
+
+<p class="part">(c) Equation for Y (magnesium) with steam [1]</p>
+<p class="eq"><b>Mg(s) + H<sub>2</sub>O(g) &rarr; MgO(s) + H<sub>2</sub>(g)</b></p>
+<p>magnesium + steam &rarr; magnesium oxide + hydrogen</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Volume of CO<sub>2</sub> against time &nbsp;[1.5+1.5]</h3>
+<table>
+<tr><th>Time (s)</th><td>0</td><td>30</td><td>60</td><td>90</td><td>120</td><td>150</td></tr>
+<tr><th>Volume of CO<sub>2</sub> (cm<sup>3</sup>)</th><td>0</td><td>24</td><td>40</td><td>50</td><td>54</td><td>54</td></tr>
+</table>
+
+<p class="part">(a) Interval where the rate is fastest</p>
+<p>Gas formed in each 30 s: 0-30 s = 24 cm<sup>3</sup>; 30-60 s = 16 cm<sup>3</sup>; 60-90 s = 10 cm<sup>3</sup>; 90-120 s = 4 cm<sup>3</sup>; 120-150 s = 0 cm<sup>3</sup>.</p>
+<p>The rate is fastest in the interval <span class="ans">0 to 30 s</span>, because the most gas (24 cm<sup>3</sup>) is formed in that 30 s. (Reactions are fastest at the start.)</p>
+
+<p class="part">(b) Time when the reaction stops</p>
+<p>The reaction stops at <span class="ans">120 s</span>, because after 120 s the volume stays at 54 cm<sup>3</sup> (no more gas is formed).</p>
+
+<p class="part">(c) Average rate in the first 60 s</p>
+<div class="calc">
+<p>Given: volume of CO<sub>2</sub> formed = 40 cm<sup>3</sup>; time taken = 60 s</p>
+<p>Mean rate of reaction = quantity of product formed / time taken</p>
+<p>= 40 cm<sup>3</sup> / 60 s</p>
+<p>= <span class="ans">0.67 cm<sup>3</sup>/s</span></p>
+</div>
+ </div>
+</article>
+
+<!-- Q2 ix -->
+<article class="qp" data-id="q2-ix">
+ <div class="qn">ix.</div>
+ <div class="qc qa"><p>What is electroplating? Describe how an iron spoon can be electroplated with silver. Name the anode, cathode and electrolyte used.</p><span class="mk">[2+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Describe the catalytic cracking of large alkane molecules by stating the conditions used. Write an equation for the cracking of decane. Give one reason why cracking is carried out.</p><span class="mk">[1+1+1]</span></div>
+ <div class="acol aa">
+<h3>First side: Electroplating an iron spoon with silver &nbsp;[2+1]</h3>
+
+<p class="part">Part 1: What is electroplating, and how is the spoon plated [2]</p>
+<p><b><u>Electroplating</u></b> is a process that uses electricity (electrolysis) to <b>coat one metal with another</b>, enhancing its appearance or preventing corrosion.</p>
+<ol>
+<li>Clean the iron spoon and connect it to the <b>negative</b> terminal, so it is the cathode. Connect a piece of pure silver to the <b>positive</b> terminal as the anode.</li>
+<li>Dip both in silver nitrate solution and pass a small current.</li>
+<li>At the anode, the silver dissolves, forming silver ions: &nbsp;Ag(s) &rarr; Ag<sup>+</sup>(aq) + e<sup>&minus;</sup></li>
+<li>The Ag<sup>+</sup> ions are attracted to the spoon, where they gain electrons and form a layer of silver: &nbsp;Ag<sup>+</sup>(aq) + e<sup>&minus;</sup> &rarr; Ag(s)</li>
+<li>When the silver layer is thick enough, the spoon is removed from the solution.</li>
+</ol>
+<svg class="mid" viewBox="0 0 660 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="17">
+  <defs><marker id="s-arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <line x1="295" y1="38" x2="295" y2="82" stroke="#000" stroke-width="3"/>
+  <line x1="315" y1="50" x2="315" y2="70" stroke="#000" stroke-width="6"/>
+  <text x="283" y="30" text-anchor="middle" font-size="20">+</text>
+  <text x="327" y="30" text-anchor="middle" font-size="22">&#8722;</text>
+  <text x="305" y="104" text-anchor="middle">battery</text>
+  <polyline points="295,60 180,60 180,140" fill="none" stroke="#000" stroke-width="2"/>
+  <polyline points="315,60 440,60 440,140" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="205" y1="60" x2="262" y2="60" stroke="#000" stroke-width="2" marker-end="url(#s-arB)"/>
+  <text x="233" y="48" text-anchor="middle">e&#8315;</text>
+  <line x1="345" y1="60" x2="405" y2="60" stroke="#000" stroke-width="2" marker-end="url(#s-arB)"/>
+  <text x="375" y="48" text-anchor="middle">e&#8315;</text>
+  <!-- beaker -->
+  <polyline points="120,170 120,370 500,370 500,170" fill="none" stroke="#000" stroke-width="3"/>
+  <line x1="122" y1="195" x2="498" y2="195" stroke="#000" stroke-width="1" stroke-dasharray="6,4"/>
+  <!-- silver anode -->
+  <rect x="170" y="140" width="20" height="190" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="160" y="122" text-anchor="end">anode (+)</text>
+  <text x="160" y="144" text-anchor="end">pure silver</text>
+  <!-- spoon cathode -->
+  <rect x="436" y="140" width="8" height="118" fill="#fff" stroke="#000" stroke-width="2"/>
+  <ellipse cx="440" cy="292" rx="18" ry="35" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="455" y="122" text-anchor="start">cathode (&#8722;)</text>
+  <text x="455" y="144" text-anchor="start">iron spoon</text>
+  <!-- ions -->
+  <text x="290" y="262" text-anchor="middle">Ag&#8314;</text>
+  <line x1="310" y1="268" x2="412" y2="268" stroke="#000" stroke-width="2" marker-end="url(#s-arB)"/>
+  <line x1="200" y1="268" x2="268" y2="268" stroke="#000" stroke-width="2" marker-end="url(#s-arB)"/>
+  <!-- electrolyte label -->
+  <line x1="508" y1="262" x2="470" y2="330" stroke="#000" stroke-width="1"/>
+  <text x="512" y="240" text-anchor="start">electrolyte:</text>
+  <text x="512" y="262" text-anchor="start">silver nitrate</text>
+  <text x="512" y="284" text-anchor="start">solution (AgNO&#8323;)</text>
+  <text x="310" y="400" text-anchor="middle">silver is deposited on the spoon</text>
+</svg>
+
+<p class="part">Part 2: Anode, cathode and electrolyte [1]</p>
+<ul>
+<li>Anode (+): <b><u>a piece of pure silver</u></b></li>
+<li>Cathode (&minus;): <b><u>the iron spoon</u></b> (the object to be plated)</li>
+<li>Electrolyte: <b><u>silver nitrate solution, AgNO<sub>3</sub>(aq)</u></b> (a soluble silver compound)</li>
+</ul>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>three short items: conditions, one balanced equation, one reason; no diagram.</p>
+<h3>OR side: Catalytic cracking &nbsp;[1+1+1]</h3>
+
+<p class="part">Conditions [1]</p>
+<p><u>Cracking</u> breaks large, long-chain alkane molecules into <b>smaller alkanes and alkenes</b>. The vapour of a heavy fraction is mixed with <b><u>catalyst particles of powdered silica, alumina and zeolites</u></b> in a large reactor at a <b><u>high temperature, approximately 500 &deg;C</u></b>.</p>
+
+<p class="part">Equation for cracking decane [1]</p>
+<p class="eq"><b>C<sub>10</sub>H<sub>22</sub> &rarr; C<sub>5</sub>H<sub>12</sub> + C<sub>3</sub>H<sub>6</sub> + C<sub>2</sub>H<sub>4</sub></b> &nbsp; (540 &deg;C, catalyst)</p>
+<p>decane &rarr; pentane + propene + ethene &nbsp; (carbon: 10 = 5 + 3 + 2; hydrogen: 22 = 12 + 6 + 4)</p>
+
+<p class="part">One reason for cracking [1]</p>
+<p><b><u>To match supply with demand:</u></b> there is more of the heavier fractions (e.g. naphtha) than needed and a shortage of petrol, so cracking converts some of the naphtha into shorter-chain molecules suitable for petrol. (Also: it produces alkenes, which are not found in petroleum and are used to make plastics and medicines.)</p>
+ </div>
+</article>
+
+<!-- Q2 x -->
+<article class="qp" data-id="q2-x">
+ <div class="qn">x.</div>
+ <div class="qc qa"><p>How will you differentiate between ethane and ethene chemically? Write the equation for the reaction. Also draw the displayed formula of the product.</p><span class="mk">[1+1+1]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Write equations for the preparation of ethene from:</p><span class="ql">(a) ethanol</span><span class="ql">(b) bromoethane</span><span class="ql">(c) Name the type of reaction involved.</span><span class="mk">[1+1+1]</span></div>
+ <div class="acol aa">
+<h3>First side: Telling ethane from ethene &nbsp;[1+1+1]</h3>
+
+<p class="part">Test [1]</p>
+<p>Shake each gas with <b><u>bromine water</u></b> (orange).</p>
+<ul>
+<li><b>Ethene</b> <b><u>decolourises</u></b> the bromine water: orange &rarr; colourless (it has a C=C double bond; it is unsaturated).</li>
+<li><b>Ethane</b>: the orange colour <b><u>remains</u></b> (no double bond; it is saturated, no reaction).</li>
+</ul>
+
+<p class="part">Equation [1]</p>
+<p class="eq"><b>CH<sub>2</sub>=CH<sub>2</sub>(g) + Br<sub>2</sub>(aq) &rarr; CH<sub>2</sub>Br-CH<sub>2</sub>Br</b></p>
+<p>ethene + bromine &rarr; 1,2-dibromoethane</p>
+
+<p class="part">Displayed formula of the product, 1,2-dibromoethane [1]</p>
+<svg class="small" viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="48" y1="90" x2="78" y2="90"/><line x1="102" y1="90" x2="138" y2="90"/><line x1="162" y1="90" x2="192" y2="90"/>
+    <line x1="90" y1="52" x2="90" y2="78"/><line x1="90" y1="102" x2="90" y2="128"/>
+    <line x1="150" y1="52" x2="150" y2="78"/><line x1="150" y1="102" x2="150" y2="128"/>
+  </g>
+  <text x="30" y="90">Br</text><text x="90" y="90">C</text><text x="150" y="90">C</text><text x="210" y="90">Br</text>
+  <text x="90" y="40">H</text><text x="90" y="140">H</text><text x="150" y="40">H</text><text x="150" y="140">H</text>
+</svg>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>two equations and one name; no drawing needed.</p>
+<h3>OR side: Preparation of ethene &nbsp;[1+1+1]</h3>
+
+<p class="part">(a) From ethanol (dehydration) [1]</p>
+<p class="eq"><b>C<sub>2</sub>H<sub>5</sub>OH &rarr; C<sub>2</sub>H<sub>4</sub> + H<sub>2</sub>O</b> &nbsp; (concentrated H<sub>2</sub>SO<sub>4</sub>, 180 &deg;C)</p>
+<p>ethanol &rarr; ethene + water. The concentrated sulphuric acid acts as the dehydrating agent.</p>
+
+<p class="part">(b) From bromoethane (dehydrohalogenation) [1]</p>
+<p class="eq"><b>C<sub>2</sub>H<sub>5</sub>Br + KOH &rarr; C<sub>2</sub>H<sub>4</sub> + KBr + H<sub>2</sub>O</b> &nbsp; (heated with alcoholic KOH)</p>
+<p>bromoethane + potassium hydroxide &rarr; ethene + potassium bromide + water</p>
+
+<p class="part">(c) Type of reaction [1]</p>
+<p>Both are <b><u>elimination reactions</u></b>: atoms are removed from two adjacent carbon atoms to form a C=C double bond. ((a) is dehydration - removal of water; (b) is dehydrohalogenation - removal of H and Br.)</p>
+ </div>
+</article>
+</section>
+
+<section class="sec">
+<h3 class="sec-h">SECTION - C (Marks 18)</h3>
+<p class="sec-i"><span><b>Note:</b> Attempt all questions. All questions carry equal marks.</span><span>(3 x 6 = 18)</span></p>
+
+<!-- Q3 -->
+<article class="qp" data-id="q3">
+ <div class="qn">Q.3</div>
+ <div class="qc qa"><span class="ql">(a) Using kinetic particle theory, explain why the temperature of a substance remains constant while it is melting or boiling, even though heat is still being supplied.</span><span class="ql">(b) Sketch a heating curve for water heated from -10 &deg;C to 110 &deg;C. Label the state(s) present in each part of the curve.</span><span class="ql">(c) Steam at 110 &deg;C is cooled to ice at -10 &deg;C. Describe the changes in the arrangement and motion of the particles during condensation and freezing.</span><span class="mk">[2+2+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><span class="ql">(a) Describe how petroleum is separated into useful fractions by fractional distillation.</span><span class="ql">(b) State how the chain length, volatility, boiling point and viscosity of the fractions change from the bottom to the top of the fractionating column.</span><span class="mk">[4+2]</span></div>
+ <div class="acol aa">
+<h3>First side: Constant temperature, heating curve of water, cooling steam &nbsp;[2+2+2]</h3>
+
+<p class="part">(a) Why the temperature stays constant while melting or boiling [2]</p>
+<p>According to the <u>kinetic particle theory</u>, temperature is a measure of the <b>average kinetic energy</b> of the particles.</p>
+<p>While a substance is <b>melting</b> or <b>boiling</b>, the heat supplied is <b><u>used to overcome the forces of attraction between the particles</u></b> (their potential energy rises), not to make them move faster.</p>
+<p>So the <b><u>average kinetic energy of the particles does not change</u></b>, and the <b>temperature remains constant</b> until all the solid has melted or all the liquid has boiled. These are the <u>flat sections</u> of a heating curve.</p>
+
+<p class="part">(b) Heating curve of water from &minus;10 &deg;C to 110 &deg;C [2]</p>
+<svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="17">
+  <defs><marker id="s-arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <!-- axes -->
+  <line x1="80" y1="390" x2="80" y2="28" stroke="#000" stroke-width="2" marker-end="url(#s-arC)"/>
+  <line x1="80" y1="390" x2="795" y2="390" stroke="#000" stroke-width="2" marker-end="url(#s-arC)"/>
+  <text x="30" y="210" text-anchor="middle" transform="rotate(-90 30 210)">Temperature (&#176;C)</text>
+  <text x="435" y="420" text-anchor="middle">Time (minutes)</text>
+  <!-- ticks -->
+  <g stroke="#000" stroke-width="1" stroke-dasharray="5,4">
+    <line x1="80" y1="350" x2="100" y2="350"/>
+    <line x1="80" y1="310" x2="150" y2="310"/>
+    <line x1="80" y1="110" x2="420" y2="110"/>
+    <line x1="80" y1="70" x2="750" y2="70"/>
+  </g>
+  <text x="72" y="356" text-anchor="end">&#8722;10</text>
+  <text x="72" y="316" text-anchor="end">0</text>
+  <text x="72" y="116" text-anchor="end">100</text>
+  <text x="72" y="76" text-anchor="end">110</text>
+  <!-- curve -->
+  <polyline points="100,350 150,310 330,310 420,110 700,110 750,70" fill="none" stroke="#000" stroke-width="3"/>
+  <!-- labels -->
+  <text x="165" y="350" text-anchor="start">&#9312; ice (solid)</text>
+  <text x="165" y="252" text-anchor="start">&#9313; melting at 0 &#176;C</text>
+  <text x="165" y="273" text-anchor="start">ice + water</text>
+  <text x="165" y="295" text-anchor="start">(solid + liquid)</text>
+  <text x="385" y="232" text-anchor="start">&#9314; water (liquid)</text>
+  <text x="450" y="136" text-anchor="start">&#9315; boiling at 100 &#176;C</text>
+  <text x="450" y="158" text-anchor="start">water + steam (liquid + gas)</text>
+  <text x="715" y="138" text-anchor="start">&#9316; steam</text>
+  <text x="715" y="160" text-anchor="start">(gas)</text>
+</svg>
+<p class="cap">Draw the flat line at 100 &deg;C <b>longer</b> than the flat line at 0 &deg;C (boiling takes more heat than melting). Flat lines: temperature constant during the change of state; sloping lines: particles move faster, so temperature rises.</p>
+
+<p class="part">(c) Steam at 110 &deg;C cooled to ice at &minus;10 &deg;C [2]</p>
+<p>First the steam cools from 110 &deg;C to 100 &deg;C: the gas particles lose kinetic energy and move more slowly.</p>
+<p><b><u>Condensation at 100 &deg;C (steam &rarr; water):</u></b></p>
+<ul>
+<li><u>Arrangement:</u> particles change from <b>far apart and randomly arranged</b> (gas) to <b>close together but irregular</b> (liquid).</li>
+<li><u>Motion:</u> from moving <b>fast and freely in all directions</b> to moving <b>more slowly, sliding past each other</b>.</li>
+<li>The particles lose energy and forces of attraction form; heat is released, and the temperature stays at 100 &deg;C until all the steam has condensed.</li>
+</ul>
+<p>The water then cools from 100 &deg;C to 0 &deg;C: the particles slow down further.</p>
+<p><b><u>Freezing at 0 &deg;C (water &rarr; ice):</u></b></p>
+<ul>
+<li><u>Arrangement:</u> from <b>close together but irregular</b> to a <b>regular, closely packed arrangement in fixed positions</b> (solid).</li>
+<li><u>Motion:</u> from <b>sliding past each other</b> to <b>only vibrating about fixed positions</b>.</li>
+<li>Heat is released as the forces of attraction become stronger; the temperature stays at 0 &deg;C until all the water has frozen. The ice then cools to &minus;10 &deg;C and its particles vibrate less.</li>
+</ul>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>the process is four plain steps, and part (b) is four one-word trends; the drawing is optional extra.</p>
+<h3>OR side: Fractional distillation of petroleum &nbsp;[4+2]</h3>
+
+<p class="part">(a) How petroleum is separated into fractions [4]</p>
+<p><b><u>Fractional distillation</u></b> is a method used to separate miscible liquids with different boiling points. A <b><u>fraction</u></b> is a mixture of molecules with similar boiling points.</p>
+<p><u>Principle:</u> the hydrocarbons in crude oil (petroleum) have <b>different boiling points</b>, and this difference is used to separate them at an oil refinery.</p>
+<ol>
+<li>The crude oil is <b>heated and vaporised</b>.</li>
+<li>The vaporised crude oil enters the <b>fractionating tower (column)</b>, which is <b>hotter at the bottom and cooler at the top</b> (about 25 &deg;C at the top).</li>
+<li>The hydrocarbons <b>cool as they rise</b> up the tower and <b><u>condense at different heights</u></b>, because they have different boiling points.</li>
+<li>Hydrocarbons with <b>large molecules</b> are collected as liquids <b>near the bottom</b> of the tower, while those with <b>small molecules</b> collect <b>at the top</b>.</li>
+</ol>
+<p>Fractions from top to bottom: refinery gas, petrol (gasoline), naphtha, kerosene, diesel, lubricating oil, heavy fuel oil, bitumen.</p>
+<svg class="mid" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="17">
+  <defs><marker id="s-arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <rect x="220" y="30" width="100" height="450" fill="#fff" stroke="#000" stroke-width="3"/>
+  <g stroke="#000" stroke-width="1" stroke-dasharray="6,4">
+    <line x1="222" y1="80" x2="318" y2="80"/><line x1="222" y1="130" x2="318" y2="130"/><line x1="222" y1="180" x2="318" y2="180"/>
+    <line x1="222" y1="230" x2="318" y2="230"/><line x1="222" y1="280" x2="318" y2="280"/><line x1="222" y1="330" x2="318" y2="330"/>
+    <line x1="222" y1="380" x2="318" y2="380"/>
+  </g>
+  <g stroke="#000" stroke-width="3">
+    <line x1="320" y1="55" x2="360" y2="55"/><line x1="320" y1="105" x2="360" y2="105"/><line x1="320" y1="155" x2="360" y2="155"/>
+    <line x1="320" y1="205" x2="360" y2="205"/><line x1="320" y1="255" x2="360" y2="255"/><line x1="320" y1="305" x2="360" y2="305"/>
+    <line x1="320" y1="355" x2="360" y2="355"/><line x1="320" y1="460" x2="360" y2="460"/>
+  </g>
+  <text x="368" y="61">refinery gas</text>
+  <text x="368" y="111">petrol (gasoline)</text>
+  <text x="368" y="161">naphtha</text>
+  <text x="368" y="211">kerosene</text>
+  <text x="368" y="261">diesel</text>
+  <text x="368" y="311">lubricating oil</text>
+  <text x="368" y="361">heavy fuel oil</text>
+  <text x="368" y="466">bitumen</text>
+  <!-- inlet -->
+  <line x1="60" y1="430" x2="217" y2="430" stroke="#000" stroke-width="3" marker-end="url(#s-arD)"/>
+  <text x="135" y="395" text-anchor="middle">heated crude</text>
+  <text x="135" y="415" text-anchor="middle">oil vapour</text>
+  <!-- temperature notes -->
+  <text x="212" y="50" text-anchor="end">cool (about 25 &#176;C)</text>
+  <text x="212" y="478" text-anchor="end">hot</text>
+  <!-- rising arrow -->
+  <line x1="195" y1="370" x2="195" y2="85" stroke="#000" stroke-width="2" marker-end="url(#s-arD)"/>
+  <text x="178" y="230" text-anchor="middle" transform="rotate(-90 178 230)">vapour rises and cools</text>
+  <!-- trend arrow -->
+  <line x1="575" y1="470" x2="575" y2="45" stroke="#000" stroke-width="2" marker-end="url(#s-arD)"/>
+  <text x="600" y="258" text-anchor="middle" transform="rotate(-90 600 258)">smaller molecules, lower boiling points</text>
+</svg>
+<p class="cap">Fractionating column for petroleum.</p>
+
+<p class="part">(b) Changes from the bottom to the top of the column [2]</p>
+<ol>
+<li><b>Chain length</b> <b><u>decreases</u></b> (long chains at the bottom, short chains at the top).</li>
+<li><b>Volatility</b> <b><u>increases</u></b> (top fractions turn into gas most easily).</li>
+<li><b>Boiling point</b> <b><u>decreases</u></b> (high at the bottom, low at the top).</li>
+<li><b>Viscosity</b> <b><u>decreases</u></b> (thick at the bottom, very runny at the top).</li>
+</ol>
+ </div>
+</article>
+
+<!-- Q4 -->
+<article class="qp" data-id="q4">
+ <div class="qn">Q.4</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>5.3 g of Na<sub>2</sub>CO<sub>3</sub> is dissolved in water to make 250 cm<sup>3</sup> of solution. It reacts completely with excess dilute HCl:</p><p>Na<sub>2</sub>CO<sub>3</sub> + 2HCl &rarr; 2NaCl + H<sub>2</sub>O + CO<sub>2</sub></p><p>Calculate:</p><span class="ql">(a) the concentration of Na<sub>2</sub>CO<sub>3</sub> solution in mol/dm<sup>3</sup></span><span class="ql">(b) the mass of NaCl formed</span><span class="ql">(c) the volume of CO<sub>2</sub> at r.t.p.</span><p>(Na = 23, C = 12, O = 16, Cl = 35.5; molar gas volume = 24 dm<sup>3</sup>)</p><span class="mk">[2+2+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="ql">(a) Define:</span><span class="ql">&nbsp; &nbsp; i. Electrode potential</span><span class="ql">&nbsp; &nbsp; ii. Electrochemical series</span><span class="ql">(b) How electrochemical series help us to predict which substances will form at the electrodes during electrolysis.</span><span class="mk">[1.5+1.5+3]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>a calculation with one fixed answer per part; every step and unit is shown below.</p>
+<h3>First side: Calculation with sodium carbonate &nbsp;[2+2+2]</h3>
+<p class="eq">Na<sub>2</sub>CO<sub>3</sub>(aq) + 2HCl(aq) &rarr; 2NaCl(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</p>
+<div class="calc">
+<p><b>Given data:</b></p>
+<p>Mass of Na<sub>2</sub>CO<sub>3</sub> = 5.3 g</p>
+<p>Volume of solution = 250 cm<sup>3</sup></p>
+<p>Na = 23, C = 12, O = 16, Cl = 35.5; molar gas volume = 24 dm<sup>3</sup> at r.t.p.</p>
+</div>
+
+<p class="part">(a) Concentration of Na<sub>2</sub>CO<sub>3</sub> in mol/dm<sup>3</sup> [2]</p>
+<div class="calc">
+<p>Molar mass of Na<sub>2</sub>CO<sub>3</sub> = 2(23) + 12 + 3(16) = 46 + 12 + 48 = 106 g/mol</p>
+<p>Amount of Na<sub>2</sub>CO<sub>3</sub> (mol) = mass / molar mass</p>
+<p>= 5.3 g / 106 g/mol</p>
+<p>= 0.05 mol</p>
+<p>Volume of solution = 250 cm<sup>3</sup> = 250 / 1000 dm<sup>3</sup> = 0.25 dm<sup>3</sup></p>
+<p>Concentration (mol/dm<sup>3</sup>) = amount of solute (mol) / volume of solution (dm<sup>3</sup>)</p>
+<p>= 0.05 mol / 0.25 dm<sup>3</sup></p>
+<p>= <span class="ans">0.2 mol/dm<sup>3</sup></span></p>
+</div>
+
+<p class="part">(b) Mass of NaCl formed [2]</p>
+<div class="calc">
+<p>From the equation: 1 mol Na<sub>2</sub>CO<sub>3</sub> &rarr; 2 mol NaCl</p>
+<p>So 0.05 mol Na<sub>2</sub>CO<sub>3</sub> &rarr; 2 &times; 0.05 = 0.1 mol NaCl</p>
+<p>Molar mass of NaCl = 23 + 35.5 = 58.5 g/mol</p>
+<p>Mass of NaCl = number of moles &times; molar mass</p>
+<p>= 0.1 mol &times; 58.5 g/mol</p>
+<p>= <span class="ans">5.85 g</span></p>
+</div>
+
+<p class="part">(c) Volume of CO<sub>2</sub> at r.t.p. [2]</p>
+<div class="calc">
+<p>From the equation: 1 mol Na<sub>2</sub>CO<sub>3</sub> &rarr; 1 mol CO<sub>2</sub></p>
+<p>So 0.05 mol Na<sub>2</sub>CO<sub>3</sub> &rarr; 0.05 mol CO<sub>2</sub></p>
+<p>Volume of gas (dm<sup>3</sup> at r.t.p.) = number of moles &times; 24 dm<sup>3</sup></p>
+<p>= 0.05 mol &times; 24 dm<sup>3</sup>/mol</p>
+<p>= <span class="ans">1.2 dm<sup>3</sup></span> &nbsp;(= 1200 cm<sup>3</sup>)</p>
+</div>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Electrode potential and the electrochemical series &nbsp;[1.5+1.5+3]</h3>
+
+<p class="part">(a)(i) Electrode potential [1.5]</p>
+<p><b><u>Electrode potential</u></b> is the potential (voltage) of an electrode dipped in a solution of its own ions; it measures the <b>tendency of that electrode to gain or lose electrons</b>.</p>
+<ul>
+<li><u>Reduction potential</u> indicates the tendency of a species to <b>gain electrons and be reduced</b>; <u>oxidation potential</u> indicates the tendency to <b>lose electrons and be oxidized</b> (same value, opposite sign).</li>
+<li>Standard electrode potential (E&deg;) is measured at standard conditions: 25 &deg;C and one molar (1 mol/dm<sup>3</sup>) concentration. Example: Zn<sup>2+</sup>/Zn, reduction potential &minus;0.76 V, oxidation potential +0.76 V.</li>
+</ul>
+
+<p class="part">(a)(ii) Electrochemical series [1.5]</p>
+<p>The <b><u>electrochemical series</u></b> is the list of elements arranged in order of their <b>standard electrode (reduction) potentials</b>, from the most negative at the top (lithium, &minus;3.04 V) to the most positive at the bottom (gold, +1.50 V).</p>
+<p>Elements at the top are strong reducing agents (lose electrons easily, most reactive); elements at the bottom are strong oxidizing agents. The order reflects the relative reactivity of the elements.</p>
+
+<p class="part">(b) Predicting the products of electrolysis [3]</p>
+<p>In a solution containing several ions, only some ions are discharged (<u>preferential discharge</u>):</p>
+<ol>
+<li><b><u>At the cathode</u></b>, the ion with the <b>greater (more positive) reduction potential</b> is reduced first.
+ <ul>
+ <li>Copper(II) sulphate solution: Cu<sup>2+</sup> (+0.34 V) is above H<sup>+</sup> (0.00 V), so <b>copper</b> is deposited: Cu<sup>2+</sup>(aq) + 2e<sup>&minus;</sup> &rarr; Cu(s)</li>
+ <li>Sodium chloride solution: H<sup>+</sup> (0.00 V) is above Na<sup>+</sup> (&minus;2.71 V), so <b>hydrogen</b> forms, not sodium: 2H<sup>+</sup>(aq) + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub>(g)</li>
+ <li>Rule: a metal less reactive than hydrogen is deposited; a metal more reactive than hydrogen stays in solution and hydrogen is given off.</li>
+ </ul></li>
+<li><b><u>At the anode</u></b>, the ion with the <b>greater oxidation potential</b> (releases electrons more easily) is oxidized first.
+ <ul>
+ <li>OH<sup>&minus;</sup> ions release electrons more easily than SO<sub>4</sub><sup>2&minus;</sup> ions, so <b>oxygen</b> forms (copper(II) sulphate, dilute sulphuric acid): 4OH<sup>&minus;</sup>(aq) &rarr; O<sub>2</sub>(g) + 2H<sub>2</sub>O(l) + 4e<sup>&minus;</sup></li>
+ <li>In a <b>concentrated</b> chloride solution, Cl<sup>&minus;</sup> ions release electrons more readily, so <b>chlorine</b> forms: 2Cl<sup>&minus;</sup>(aq) &rarr; Cl<sub>2</sub>(g) + 2e<sup>&minus;</sup>; in a <b>dilute</b> solution, oxygen forms instead.</li>
+ </ul></li>
+<li>The other ions are <b>spectator ions</b>: they stay in solution and take no part in the electrode reactions.</li>
+</ol>
+ </div>
+</article>
+
+<!-- Q5 -->
+<article class="qp" data-id="q5">
+ <div class="qn">Q.5</div>
+ <div class="qc qa"><span class="ql">(a) Using the general solubility rules, state whether each of the following salts is soluble or insoluble in water:</span><span class="ql">&nbsp; &nbsp; AgCl, K<sub>2</sub>CO<sub>3</sub>, CaCO<sub>3</sub>, NH<sub>4</sub>Cl.</span><span class="ql">(b) Describe how a pure, dry sample of copper(II) chloride crystals can be prepared from dilute hydrochloric acid and excess copper(II) carbonate. Write the balanced equation for the reaction.</span><span class="mk">[2+4]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>An unknown metallic oxide reacts with dilute hydrochloric acid as well as sodium hydroxide.</p><span class="ql">(a) Name the type of oxide.</span><span class="ql">(b) Write balanced equations for the reaction of this oxide with acid as well as with a base.</span><span class="mk">[2+4]</span></div>
+ <div class="acol aa">
+<h3>First side: Solubility and preparation of copper(II) chloride &nbsp;[2+4]</h3>
+
+<p class="part">(a) Soluble or insoluble [2]</p>
+<table>
+<tr><th>Salt</th><th>Soluble / insoluble</th><th>Rule</th></tr>
+<tr><td>AgCl</td><td><b><u>insoluble</u></b></td><td>Chlorides are soluble except those of silver, lead and mercury.</td></tr>
+<tr><td>K<sub>2</sub>CO<sub>3</sub></td><td><b><u>soluble</u></b></td><td>Salts of alkali metal ions (Na<sup>+</sup>, K<sup>+</sup>) are soluble.</td></tr>
+<tr><td>CaCO<sub>3</sub></td><td><b><u>insoluble</u></b></td><td>Carbonates are insoluble except those of alkali metals and ammonium.</td></tr>
+<tr><td>NH<sub>4</sub>Cl</td><td><b><u>soluble</u></b></td><td>Ammonium (NH<sub>4</sub><sup>+</sup>) salts are soluble.</td></tr>
+</table>
+
+<p class="part">(b) Pure, dry copper(II) chloride crystals [4]</p>
+<p class="eq"><b>CuCO<sub>3</sub>(s) + 2HCl(aq) &rarr; CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b></p>
+<p>copper(II) carbonate + hydrochloric acid &rarr; copper(II) chloride + water + carbon dioxide</p>
+<p><u>Preparation:</u></p>
+<ol>
+<li>Put dilute hydrochloric acid in a beaker and warm it gently.</li>
+<li>Add copper(II) carbonate a little at a time, stirring, until <b>no more fizzing</b> occurs and some solid is left over (<b>excess</b>). The excess makes sure <b>all the acid is used up</b>.</li>
+</ol>
+<p><u>Separation:</u></p>
+<ol start="3">
+<li><b>Filter</b> the mixture: the unreacted copper(II) carbonate stays on the filter paper and copper(II) chloride solution passes through as the filtrate.</li>
+</ol>
+<p><u>Purification (crystallisation):</u></p>
+<ol start="4">
+<li>Heat the filtrate in an evaporating basin (over boiling water) to <b>evaporate</b> some of the water until the solution is saturated (crystals form on a cold glass rod).</li>
+<li>Leave it to <b>cool</b> so copper(II) chloride crystals form.</li>
+<li>Filter off the crystals, <b>wash</b> them with a little cold distilled water, and <b>dry</b> them between filter papers.</li>
+</ol>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>one name and two short balanced equations; much less writing than the other side.</p>
+<h3>OR side: Amphoteric oxide &nbsp;[2+4]</h3>
+
+<p class="part">(a) Type of oxide [2]</p>
+<p>It is an <b><u>amphoteric oxide</u></b>.</p>
+<p>Amphoteric oxides can act as <b>both acidic and basic</b>, depending on the nature of the other reactant (acid or base). In both cases a <b>salt and water</b> are formed. Examples: <b>zinc oxide (ZnO)</b> and <b>aluminium oxide (Al<sub>2</sub>O<sub>3</sub>)</b>.</p>
+
+<p class="part">(b) Balanced equations [4]</p>
+<p><u>Zinc oxide with acid</u> (ZnO acts as a base):</p>
+<p class="eq"><b>ZnO(s) + 2HCl(aq) &rarr; ZnCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</b></p>
+<p>zinc oxide + hydrochloric acid &rarr; zinc chloride + water</p>
+<p><u>Zinc oxide with base</u> (ZnO acts as an acid):</p>
+<p class="eq"><b>ZnO(s) + 2NaOH(aq) + H<sub>2</sub>O(l) &rarr; Na<sub>2</sub>[Zn(OH)<sub>4</sub>](aq)</b></p>
+<p>zinc oxide + sodium hydroxide + water &rarr; sodium zincate</p>
+<p>(Second example, aluminium oxide:)</p>
+<p class="eq">Al<sub>2</sub>O<sub>3</sub>(s) + 6HCl(aq) &rarr; 2AlCl<sub>3</sub>(aq) + 3H<sub>2</sub>O(l)</p>
+<p class="eq">Al<sub>2</sub>O<sub>3</sub>(s) + 2NaOH(aq) &rarr; 2NaAlO<sub>2</sub>(aq) + H<sub>2</sub>O(l) &nbsp; (sodium aluminate)</p>
+<p>Because the oxide reacts with both an acid and a base to give a salt and water, it is amphoteric.</p>
+ </div>
+</article>
+</section>
+</section>
+
+<!-- ======================================================= ANNUAL PAPER B -->
+<section class="paper" id="p-annualb" data-paper="annualb" role="tabpanel" aria-labelledby="tab-annualb" hidden>
+<header class="ph">
+ <h1>CHEMISTRY SSC-II</h1>
+ <h2>ANNUAL PAPER B</h2>
+ <div class="ph-row"><span>Sections B and C: Time allowed: 2:40 Hours</span><span>Total Marks Sections B and C: 53</span></div>
+ <p class="pt"><b>Supplementary table (atomic no / symbol / mass no):</b><br><span>1 H 1</span><span>2 He 4</span><span>3 Li 7</span><span>4 Be 9</span><span>5 B 11</span><span>6 C 12</span><span>7 N 14</span><span>8 O 16</span><span>9 F 19</span><span>10 Ne 20</span><span>11 Na 23</span><span>12 Mg 24</span><span>13 Al 27</span><span>14 Si 28</span><span>15 P 31</span><span>16 S 32</span><span>17 Cl 35.5</span><span>18 Ar 40</span><span>19 K 39</span><span>20 Ca 40</span></p>
+</header>
+
+<section class="sec">
+<h3 class="sec-h">SECTION - A (Marks 12)</h3>
+<p class="sec-i"><span>Fill the relevant bubble against each question according to curriculum.</span><span>Time allowed: 20 Minutes</span></p>
+
+<article class="qp mcq" data-id="a-mcq">
+ <div class="qn">A.</div>
+ <div class="qc qa"><ol class="mcql">
+<li><p>Which half-equation shows reduction?</p><ul class="opts"><li>A) Ag<sup>+</sup> + e<sup>-</sup> &rarr; Ag</li><li>B) Zn &rarr; Zn<sup>2+</sup> + 2e<sup>-</sup></li><li>C) Cu &rarr; Cu<sup>2+</sup> + 2e<sup>-</sup></li><li>D) Fe &rarr; Fe<sup>3+</sup> + 3e<sup>-</sup></li></ul></li>
+<li><p>In sublimation, a substance changes directly from:</p><ul class="opts"><li>A) Gas to liquid</li><li>B) Solid to liquid</li><li>C) Liquid to gas</li><li>D) Solid to gas</li></ul></li>
+<li><p>In an electrolytic cell, the anode is:</p><ul class="opts"><li>A) Grounded</li><li>B) Positively charged</li><li>C) Negatively charged</li><li>D) Neutral</li></ul></li>
+<li><p>Which physical parameter increases when an exothermic reaction occurs rapidly?</p><ul class="opts"><li>A) Pressure</li><li>B) Mass</li><li>C) Volume</li><li>D) Temperature</li></ul></li>
+<li><p>Which of the following salts is soluble in water?</p><ul class="opts"><li>A) Calcium carbonate</li><li>B) Sodium chloride</li><li>C) Silver chloride</li><li>D) Lead chloride</li></ul></li>
+<li><p>Which method is used to prepare a soluble salt from an acid and an alkali?</p><ul class="opts"><li>A) Sublimation</li><li>B) Crystallization</li><li>C) Filtration</li><li>D) Titration</li></ul></li>
+<li><p>Which catalyst is used in given reaction? &nbsp;2SO<sub>2</sub> + O<sub>2</sub> &#8652; 2SO<sub>3</sub> + Heat</p><ul class="opts"><li>A) V<sub>2</sub>O<sub>5</sub></li><li>B) Fe<sub>2</sub>O<sub>3</sub></li><li>C) Pt</li><li>D) Ni</li></ul></li>
+<li><p>On a rate of reaction graph, a steeper slope (or gradient) indicates:</p><ul class="opts"><li>A) Faster reaction</li><li>B) Slower reaction</li><li>C) No reaction</li><li>D) Reaction has stopped</li></ul></li>
+<li><p>When preparing a salt using an excess metal, the excess metal is removed by:</p><ul class="opts"><li>A) Decantation</li><li>B) Evaporation</li><li>C) Filtration</li><li>D) Distillation</li></ul></li>
+<li><p>1dm<sup>3</sup> =</p><ul class="opts"><li>A) 1 cm<sup>3</sup></li><li>B) 100 cm<sup>3</sup></li><li>C) 1000 cm<sup>3</sup></li><li>D) 10 cm<sup>3</sup></li></ul></li>
+<li><p>C<sub>2</sub>H<sub>5</sub>OH + 2[O] <span class="rx"><span class="rx-c">KMnO<sub>4</sub>/H<sub>2</sub>SO<sub>4</sub></span><span class="rx-a">&#10230;</span></span> H<sub>2</sub>O + ______</p><ul class="opts"><li>A) C<sub>2</sub>H<sub>6</sub></li><li>B) CH<sub>3</sub>OH</li><li>C) CH<sub>3</sub>COOH</li><li>D) C<sub>2</sub>H<sub>4</sub></li></ul></li>
+<li><p>Which fuel is commonly blended with petrol to reduce emissions?</p><ul class="opts"><li>A) Coal gas</li><li>B) Ethanol</li><li>C) Kerosene</li><li>D) Diesel</li></ul></li>
+ </ol></div>
+ <div class="acol aa">
+<p><b>1. A) Ag<sup>+</sup> + e<sup>&minus;</sup> &rarr; Ag</b></p>
+<p class="why">Reduction is gain of electrons; only here an electron is gained.</p>
+
+<p><b>2. D) Solid to gas</b></p>
+<p class="why">Sublimation is the change directly from a solid to a gas without becoming a liquid.</p>
+
+<p><b>3. B) Positively charged</b></p>
+<p class="why">The anode is joined to the positive terminal of the battery; negative ions move to it.</p>
+
+<p><b>4. D) Temperature</b></p>
+<p class="why">An exothermic reaction gives out heat, so a fast one makes the temperature rise quickly.</p>
+
+<p><b>5. B) Sodium chloride</b></p>
+<p class="why">All sodium salts are soluble; CaCO<sub>3</sub>, AgCl and PbCl<sub>2</sub> are insoluble in cold water.</p>
+
+<p><b>6. D) Titration</b></p>
+<p class="why">Acid and alkali are both solutions, so titration finds the exact volumes that neutralise each other.</p>
+
+<p><b>7. A) V<sub>2</sub>O<sub>5</sub></b></p>
+<p class="why">Vanadium(V) oxide is the catalyst of the Contact process (Fe is for the Haber process).</p>
+
+<p><b>8. A) Faster reaction</b></p>
+<p class="why">The slope shows the rate: a steeper slope means more product formed every second.</p>
+
+<p><b>9. C) Filtration</b></p>
+<p class="why">The unreacted metal is an insoluble solid, so it is filtered off and the salt solution passes through.</p>
+
+<p><b>10. C) 1000 cm<sup>3</sup></b></p>
+<p class="why">1 dm<sup>3</sup> = 10 cm &times; 10 cm &times; 10 cm = 1000 cm<sup>3</sup>.</p>
+
+<p><b>11. C) CH<sub>3</sub>COOH</b></p>
+<p class="why">Acidified KMnO<sub>4</sub> oxidises ethanol to ethanoic acid: C<sub>2</sub>H<sub>5</sub>OH + 2[O] &rarr; CH<sub>3</sub>COOH + H<sub>2</sub>O.</p>
+
+<p><b>12. B) Ethanol</b></p>
+<p class="why">Ethanol is blended with petrol; it burns more cleanly, so emissions are reduced.</p>
+ </div>
+</article>
+</section>
+
+<section class="sec">
+<h3 class="sec-h">SECTION - B (Marks 33)</h3>
+<p class="sec-i"><span><b>Q.2</b> Attempt all parts.</span><span>(11 x 3 = 33)</span></p>
+
+<!-- B Q2 i -->
+<article class="qp" data-id="q2-i">
+ <div class="qn">i.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>Given the standard electrode potentials of zinc (-0.76 V) and copper (+0.34 V), identify which metal is more reactive? Justify your answer.</p><span class="mk">[1+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>Draw the structural and displayed formula of Propan-1-ol</p><span class="mk">[1+2]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>one fixed answer (zinc) and a short reason from the two given values; nothing to draw.</p>
+<h3>First side: Zinc (&minus;0.76 V) or copper (+0.34 V) - which is more reactive? &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: More reactive metal [1]</p>
+<p><b><u>Zinc is more reactive than copper.</u></b></p>
+
+<p class="part">Part 2: Justification [2]</p>
+<ul>
+<li>The standard reduction potential of zinc (<b>&minus;0.76 V</b>) is <b><u>more negative</u></b> than that of copper (<b>+0.34 V</b>).</li>
+<li>A more negative reduction potential means a <b><u>greater tendency to lose electrons</u></b> and be oxidized (zinc's oxidation potential is +0.76 V, copper's is &minus;0.34 V). The easier it is for a metal to lose electrons and form positive ions, the more reactive it is.</li>
+<li>So zinc is oxidized while copper ions are reduced; zinc displaces copper from its salt solution, and in the zinc-copper (Daniell) cell zinc is the anode:</li>
+</ul>
+<p class="eq">Zn(s) + Cu<sup>2+</sup>(aq) &rarr; Zn<sup>2+</sup>(aq) + Cu(s)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Structural and displayed formula of propan-1-ol &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Structural formula [1]</p>
+<p class="eq"><b><u>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH</u></b> &nbsp; (or CH<sub>3</sub>&ndash;CH<sub>2</sub>&ndash;CH<sub>2</sub>&ndash;OH)</p>
+<p>Molecular formula: C<sub>3</sub>H<sub>7</sub>OH (C<sub>3</sub>H<sub>8</sub>O). The &ndash;OH group is on carbon number 1.</p>
+
+<p class="part">Part 2: Displayed formula [2]</p>
+<p>The displayed formula shows all the atoms and all the bonds between them:</p>
+<svg class="small" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="42" y1="90" x2="68" y2="90"/><line x1="92" y1="90" x2="118" y2="90"/><line x1="142" y1="90" x2="168" y2="90"/>
+    <line x1="192" y1="90" x2="218" y2="90"/><line x1="242" y1="90" x2="268" y2="90"/>
+    <line x1="80" y1="52" x2="80" y2="78"/><line x1="80" y1="102" x2="80" y2="128"/>
+    <line x1="130" y1="52" x2="130" y2="78"/><line x1="130" y1="102" x2="130" y2="128"/>
+    <line x1="180" y1="52" x2="180" y2="78"/><line x1="180" y1="102" x2="180" y2="128"/>
+  </g>
+  <text x="30" y="90">H</text><text x="80" y="90">C</text><text x="130" y="90">C</text><text x="180" y="90">C</text>
+  <text x="230" y="90">O</text><text x="280" y="90">H</text>
+  <text x="80" y="40">H</text><text x="80" y="140">H</text><text x="130" y="40">H</text><text x="130" y="140">H</text>
+  <text x="180" y="40">H</text><text x="180" y="140">H</text>
+</svg>
+<p class="cap"><b>Propan-1-ol</b>: 3 carbon atoms in a chain, 7 hydrogen atoms on carbon, and the O&ndash;H group on the end carbon (carbon 1).</p>
+ </div>
+</article>
+
+<!-- B Q2 ii -->
+<article class="qp" data-id="q2-ii">
+ <div class="qn">ii.</div>
+ <div class="qc qa"><p>Name the catalyst used in the Contact process. Also state its role.</p><span class="mk">[1+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Calculate the concentration in mol/dm<sup>3</sup> of a solution containing 20 g of NaOH in 1 dm<sup>3</sup> of solution.</p><span class="mk">[03]</span></div>
+ <div class="acol aa">
+<h3>First side: Catalyst in the Contact process and its role &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Name [1]</p>
+<p>The catalyst is <b><u>vanadium(V) oxide, V<sub>2</sub>O<sub>5</sub></u></b>.</p>
+
+<p class="part">Part 2: Role [2]</p>
+<ul>
+<li>It is used in the second step, the conversion of sulfur dioxide to sulfur trioxide (at 450 &deg;C and 200 kPa):
+<div class="eq">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g) &nbsp; (V<sub>2</sub>O<sub>5</sub>, 450 &deg;C)</div></li>
+<li>Vanadium(V) oxide <b><u>speeds up the reaction by lowering the activation energy</u></b>, so SO<sub>3</sub> forms quickly even at the moderate temperature of 450 &deg;C.</li>
+<li>It <b>does not affect the yield</b> of SO<sub>3</sub> and is not used up. It is arranged in layers (beds of pellets) to give a <b>maximum surface area</b>.</li>
+</ul>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>a two-line calculation with one fixed answer; every step and unit is shown.</p>
+<h3>OR side: Concentration of NaOH in mol/dm<sup>3</sup> &nbsp;[3]</h3>
+<div class="calc">
+<p><b>Given data:</b> mass of NaOH = 20 g; volume of solution = 1 dm<sup>3</sup>; Na = 23, O = 16, H = 1</p>
+<p><b>Step 1: Molar mass of NaOH</b> = 23 + 16 + 1 = <b>40 g/mol</b></p>
+<p><b>Step 2: Number of moles</b> = mass / molar mass</p>
+<p>= 20 g / 40 g/mol</p>
+<p>= <b>0.5 mol</b></p>
+<p><b>Step 3: Concentration (mol/dm<sup>3</sup>)</b> = number of moles of solute / volume of solution in dm<sup>3</sup></p>
+<p>= 0.5 mol / 1 dm<sup>3</sup></p>
+<p>= <span class="ans">0.5 mol/dm<sup>3</sup></span></p>
+</div>
+ </div>
+</article>
+
+<!-- B Q2 iii -->
+<article class="qp" data-id="q2-iii">
+ <div class="qn">iii.</div>
+ <div class="qc qa"><p>What are fossil fuels? Name any three fossil fuels.</p><span class="mk">[1.5+1.5]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>State the observation when an unsaturated hydrocarbon reacts with aqueous bromine. Explain with equation.</p><span class="mk">[1+2]</span></div>
+ <div class="acol aa">
+<h3>First side: Fossil fuels &nbsp;[1.5+1.5]</h3>
+
+<p class="part">Part 1: Definition [1.5]</p>
+<p><b><u>Fossil fuels</u></b> are fuels formed over <b>millions of years</b> from the <b>remains of dead plants and animals</b> buried under layers of mud and rock, under <b>high pressure and temperature in the absence of oxygen</b>. They are finite (non-renewable) and are mainly hydrocarbons that release energy when burnt.</p>
+
+<p class="part">Part 2: Three fossil fuels [1.5]</p>
+<ol>
+<li><b><u>Coal</u></b></li>
+<li><b><u>Petroleum (crude oil)</u></b></li>
+<li><b><u>Natural gas</u></b> (mainly methane)</li>
+</ol>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>in your syllabus; one fixed observation and one standard equation.</p>
+<h3>OR side: Unsaturated hydrocarbon with aqueous bromine &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Observation [1]</p>
+<p>The <b><u>orange (reddish-brown) colour of bromine water disappears; the solution becomes colourless</u></b>. A saturated hydrocarbon (alkane) leaves the bromine water orange.</p>
+
+<p class="part">Part 2: Explanation with equation [2]</p>
+<p>An unsaturated hydrocarbon (alkene) has a <b>C=C double bond</b>. The double bond breaks open and the two bromine atoms <b>add onto the two carbon atoms</b> (an <u>addition reaction</u>). The product, 1,2-dibromoethane, is colourless, so the bromine colour is removed. This is the test for a C=C double bond.</p>
+<p class="eq">C<sub>2</sub>H<sub>4</sub>(g) + Br<sub>2</sub>(aq) &rarr; C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub>(l)</p>
+<p class="eq">ethene (colourless) + bromine (orange) &rarr; 1,2-dibromoethane (colourless)</p>
+<svg class="wide" viewBox="0 0 570 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <defs><marker id="b-arBr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <g stroke="#000" stroke-width="2">
+    <line x1="72" y1="85" x2="108" y2="85"/><line x1="72" y1="95" x2="108" y2="95"/>
+    <line x1="52" y1="82" x2="34" y2="64"/><line x1="52" y1="98" x2="34" y2="116"/>
+    <line x1="128" y1="82" x2="146" y2="64"/><line x1="128" y1="98" x2="146" y2="116"/>
+    <line x1="240" y1="90" x2="270" y2="90"/>
+    <line x1="315" y1="90" x2="372" y2="90" marker-end="url(#b-arBr)"/>
+    <line x1="412" y1="90" x2="428" y2="90"/><line x1="452" y1="90" x2="488" y2="90"/><line x1="512" y1="90" x2="528" y2="90"/>
+    <line x1="440" y1="54" x2="440" y2="78"/><line x1="440" y1="102" x2="440" y2="128"/>
+    <line x1="500" y1="54" x2="500" y2="78"/><line x1="500" y1="102" x2="500" y2="128"/>
+  </g>
+  <text x="60" y="90">C</text><text x="120" y="90">C</text>
+  <text x="25" y="55">H</text><text x="25" y="125">H</text><text x="155" y="55">H</text><text x="155" y="125">H</text>
+  <text x="192" y="90">+</text>
+  <text x="222" y="90">Br</text><text x="290" y="90">Br</text>
+  <text x="400" y="90">H</text><text x="440" y="90">C</text><text x="500" y="90">C</text><text x="540" y="90">H</text>
+  <text x="440" y="40">Br</text><text x="500" y="40">Br</text>
+  <text x="440" y="140">H</text><text x="500" y="140">H</text>
+  <text x="90" y="160" font-size="17">ethene</text><text x="256" y="160" font-size="17">bromine</text><text x="470" y="164" font-size="17">1,2-dibromoethane</text>
+</svg>
+ </div>
+</article>
+
+<!-- B Q2 iv -->
+<article class="qp" data-id="q2-iv">
+ <div class="qn">iv.</div>
+ <div class="qc qa"><p>What is a polymer? Give two examples as well.</p><span class="mk">[03]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Give three applications of electroplating.</p><span class="mk">[1x3]</span></div>
+ <div class="acol aa">
+<h3>First side: Polymer and two examples &nbsp;[3]</h3>
+
+<p class="part">Definition [1]</p>
+<p>A <b><u>polymer</u></b> is a very large molecule (macromolecule) made by joining together <b>many small molecules, called monomers</b>, by covalent bonds into a long chain. The process is called <u>polymerisation</u>.</p>
+<p class="eq">n CH<sub>2</sub>=CH<sub>2</sub> &rarr; [&ndash;CH<sub>2</sub>&ndash;CH<sub>2</sub>&ndash;]<sub>n</sub> &nbsp; (ethene &rarr; polyethene)</p>
+
+<p class="part">Two examples [2]</p>
+<ol>
+<li><b><u>Polyethene (polythene)</u></b> - made from ethene monomers; used for plastic bags.</li>
+<li><b><u>Polyvinyl chloride (PVC)</u></b> - made from chloroethene; used for pipes.</li>
+</ol>
+<p>(Other accepted examples: nylon, polystyrene; natural polymers: starch, cellulose, proteins.)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>in your syllabus; three one-line applications, nothing to explain.</p>
+<h3>OR side: Three applications of electroplating &nbsp;[1&times;3]</h3>
+<p><b><u>Electroplating</u></b> is a process that uses electricity to coat one metal with another, enhancing its appearance or preventing corrosion.</p>
+<ol>
+<li><b><u>Jewellery and decorative items:</u></b> inexpensive metals are coated with precious metals like gold, silver or platinum, enhancing their visual appeal and value.</li>
+<li><b><u>Automotive industry:</u></b> car parts like bumpers, rims and trims are plated with chromium and nickel for a shiny look and resistance to corrosion (e.g. steel taps coated with chromium).</li>
+<li><b><u>Food cans and kitchenware:</u></b> steel cans are coated with tin to protect food; cutlery is coated with silver or nickel for appearance and durability.</li>
+</ol>
+<p>(Other accepted: electronics - connectors and circuit boards plated with gold, silver or copper to improve conductivity; medical instruments plated for corrosion resistance.)</p>
+ </div>
+</article>
+
+<!-- B Q2 v -->
+<article class="qp" data-id="q2-v">
+ <div class="qn">v.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>State what happens when a reactive metal reacts with a dilute acid. Give an example of reaction with balanced equation.</p><span class="mk">[1+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>How can ethene (C<sub>2</sub>H<sub>4</sub>) be prepared from:</p><span class="ql">a. Bromoethane</span><span class="ql">b. Ethanol</span><span class="mk">[03]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>one fixed statement and one short balanced equation.</p>
+<h3>First side: Reactive metal with a dilute acid &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: What happens [1]</p>
+<p>A reactive metal (one placed <b>above hydrogen</b> in the reactivity series) reacts with a dilute acid to form a <b><u>salt and hydrogen gas</u></b>, which is seen as <b>bubbles (fizzing)</b>. The more reactive the metal, the more vigorous the reaction. Metals below hydrogen (copper, silver, gold) do not react.</p>
+<p class="eq">metal + dilute acid &rarr; salt + hydrogen</p>
+
+<p class="part">Part 2: Example with balanced equation [2]</p>
+<p>Magnesium reacts vigorously with dilute hydrochloric acid, giving magnesium chloride and hydrogen gas:</p>
+<p class="eq"><b>Mg(s) + 2HCl(aq) &rarr; MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</b></p>
+<p>magnesium + hydrochloric acid &rarr; magnesium chloride + hydrogen</p>
+<p>(Also: Zn(s) + H<sub>2</sub>SO<sub>4</sub>(aq) &rarr; ZnSO<sub>4</sub>(aq) + H<sub>2</sub>(g))</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Preparation of ethene from (a) bromoethane (b) ethanol &nbsp;[3]</h3>
+<p>Both are <b>elimination reactions</b>: atoms are removed from two adjacent carbon atoms to form a C=C double bond.</p>
+
+<p class="part">(a) From bromoethane - dehydrohalogenation [1.5]</p>
+<p>Bromoethane is <b><u>heated with an alcoholic solution of potassium hydroxide (KOH)</u></b>. A hydrogen atom is removed from one carbon and the bromine atom from the adjacent carbon (a molecule of HBr is removed), and ethene is formed. The HBr reacts with KOH.</p>
+<p class="eq"><b>C<sub>2</sub>H<sub>5</sub>Br + KOH &rarr; C<sub>2</sub>H<sub>4</sub>(g) + KBr + H<sub>2</sub>O</b> &nbsp; (hot alcoholic KOH)</p>
+<p class="eq">CH<sub>3</sub>&ndash;CH<sub>2</sub>&ndash;Br &rarr; CH<sub>2</sub>=CH<sub>2</sub> + HBr</p>
+
+<p class="part">(b) From ethanol - dehydration [1.5]</p>
+<p>Ethanol is heated with <b><u>concentrated sulphuric acid at 180 &deg;C</u></b>. The acid acts as a <b>dehydrating agent</b> and removes a molecule of water (H from one carbon, OH from the other).</p>
+<p class="eq"><b>C<sub>2</sub>H<sub>5</sub>OH(l) &rarr; C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>O(l)</b> &nbsp; (conc. H<sub>2</sub>SO<sub>4</sub>, 180 &deg;C)</p>
+<p>ethanol &rarr; ethene + water</p>
+ </div>
+</article>
+
+<!-- B Q2 vi -->
+<article class="qp" data-id="q2-vi">
+ <div class="qn">vi.</div>
+ <div class="qc qa"><p>What is esterification? Give an example having balanced chemical equation.</p><span class="mk">[1x3]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>What is the usual state of ionic compounds under normal conditions? Give two reasons.</p><span class="mk">[1+2]</span></div>
+ <div class="acol aa">
+<h3>First side: Esterification with an example &nbsp;[1&times;3]</h3>
+
+<p class="part">Definition [1]</p>
+<p><b><u>Esterification</u></b> is the reaction in which an <b>ester</b> is produced when a <b>carboxylic acid and an alcohol react in the presence of an acid catalyst (usually concentrated H<sub>2</sub>SO<sub>4</sub>) and heat</b>. The &ndash;OH removed from the carboxylic acid and the &ndash;H removed from the alcohol combine to form <b>water</b>.</p>
+<p class="eq">carboxylic acid + alcohol &#8652; ester + water</p>
+
+<p class="part">Example [1]</p>
+<p>Ethanoic acid reacts with ethanol to form <b><u>ethyl ethanoate</u></b> (used in nail polish remover) and water.</p>
+
+<p class="part">Balanced equation [1]</p>
+<p class="eq"><b>CH<sub>3</sub>COOH(l) + C<sub>2</sub>H<sub>5</sub>OH(l) &#8652; CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>(l) + H<sub>2</sub>O(l)</b> &nbsp; (conc. H<sub>2</sub>SO<sub>4</sub>, heat)</p>
+<p>ethanoic acid + ethanol &#8652; ethyl ethanoate + water</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>one word (solid) and two standard reasons; no equation.</p>
+<h3>OR side: Usual state of ionic compounds &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: State [1]</p>
+<p>Under normal conditions (STP), ionic compounds are usually <b><u>solids</u></b> (crystalline solids with high melting points, e.g. sodium chloride melts at 801 &deg;C).</p>
+
+<p class="part">Part 2: Two reasons [2]</p>
+<ol>
+<li><b><u>Strong ionic bonds:</u></b> the positive and negative ions are held together by strong electrostatic forces of attraction (ionic bonds). These forces need a lot of energy to break, so a high temperature is needed to melt them.</li>
+<li><b><u>Lattice structure:</u></b> the ions are arranged in a tightly packed structure called a lattice structure. This keeps the ions fixed in place, making the compound hard and solid.</li>
+</ol>
+ </div>
+</article>
+
+<!-- B Q2 vii -->
+<article class="qp" data-id="q2-vii">
+ <div class="qn">vii.</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>Enlist any three advantages of Hydrogen-Oxygen fuel cell.</p><span class="mk">[1x3]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>Is calcium oxide (CaO) considered a basic oxide? Justify with chemical equation.</p><span class="mk">[1+2]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>three short fixed points; no equation needed.</p>
+<h3>First side: Three advantages of the hydrogen-oxygen fuel cell &nbsp;[1&times;3]</h3>
+<p>A hydrogen-oxygen fuel cell uses hydrogen and oxygen to produce electricity, with water as the only chemical product: &nbsp; 2H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2H<sub>2</sub>O(l)</p>
+<ol>
+<li><b><u>No pollution:</u></b> it produces only water and heat as by-products, resulting in zero harmful emissions. Petrol engines emit carbon monoxide, nitrogen oxides and particulate matter.</li>
+<li><b><u>High efficiency:</u></b> it is highly efficient in converting chemical energy to electrical energy, so a greater proportion of the fuel's energy is used, with less waste. Petrol engines lose much energy as heat during combustion.</li>
+<li><b><u>Sustainable:</u></b> it uses hydrogen, which can be produced from renewable sources like water and biomass. Petrol engines rely on fossil fuels, which are finite.</li>
+</ol>
+<p>(Extra: fuel cells operate quietly, and are versatile - used in vehicles, homes and space missions.)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Is calcium oxide a basic oxide? &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Answer [1]</p>
+<p><b><u>Yes, calcium oxide is a basic oxide.</u></b> It is the oxide of a metal (calcium), and metal oxides are basic.</p>
+
+<p class="part">Part 2: Justification with equation [2]</p>
+<p>A basic oxide <b>reacts with an acid to produce a salt and water</b> (it neutralises the acid). Calcium oxide neutralises hydrochloric acid, giving the salt calcium chloride and water:</p>
+<p class="eq"><b>CaO(s) + 2HCl(aq) &rarr; CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</b></p>
+<p>Calcium oxide also reacts with water to form an <b>alkali</b>, calcium hydroxide (solution with a high pH):</p>
+<p class="eq">CaO(s) + H<sub>2</sub>O(l) &rarr; Ca(OH)<sub>2</sub>(aq)</p>
+ </div>
+</article>
+
+<!-- B Q2 viii -->
+<article class="qp" data-id="q2-viii">
+ <div class="qn">viii.</div>
+ <div class="qc qa"><p>What is petroleum? Why does it need to be separated into fractions?</p><span class="mk">[1+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>The empirical formula of a compound is CH<sub>2</sub>O. Find its molecular formula if molar mass is 180.</p><span class="mk">[03]</span></div>
+ <div class="acol aa">
+<h3>First side: Petroleum and why it is separated into fractions &nbsp;[1+2]</h3>
+
+<p class="part">Part 1: Petroleum [1]</p>
+<p><b><u>Petroleum (crude oil)</u></b> is a dark, smelly liquid found in rocks. It is a <b>mixture of many different carbon compounds, nearly all of them hydrocarbons</b>. It is a fossil fuel formed over millions of years from the remains of tiny ancient sea animals and plants (plankton) buried in mud, under high pressure and temperature in the absence of oxygen.</p>
+
+<p class="part">Part 2: Why it is separated [2]</p>
+<ul>
+<li>As a mixture, crude oil is <b>not useful</b> directly. For crude oil to be useful, the hydrocarbons it contains <b><u>have to be separated</u></b>.</li>
+<li>The hydrocarbons have <b>different boiling points</b>, so they are separated by <b><u>fractional distillation</u></b> into <b>fractions</b>. A fraction is a mixture of molecules with similar boiling points.</li>
+<li>Each fraction has <b>different properties and different uses</b>: e.g. refinery gas for cooking, petrol for cars, kerosene for jet fuel, diesel for lorries, bitumen for roads; naphtha is feedstock for making chemicals.</li>
+</ul>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>a short calculation with one fixed answer (glucose formula).</p>
+<h3>OR side: Molecular formula from empirical formula CH<sub>2</sub>O, molar mass 180 &nbsp;[3]</h3>
+<div class="calc">
+<p><b>Given data:</b> empirical formula = CH<sub>2</sub>O; molar mass = 180 g/mol; C = 12, H = 1, O = 16</p>
+<p><b>Step 1: Empirical formula mass</b> of CH<sub>2</sub>O = 12 + 2(1) + 16 = <b>30 g/mol</b></p>
+<p><b>Step 2:</b> n = molar mass / empirical formula mass</p>
+<p>= 180 g/mol / 30 g/mol</p>
+<p>= <b>6</b></p>
+<p><b>Step 3:</b> Molecular formula = n &times; (empirical formula) = 6 &times; (CH<sub>2</sub>O)</p>
+<p>= <span class="ans">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span> &nbsp; (glucose)</p>
+<p>Check: 6(12) + 12(1) + 6(16) = 72 + 12 + 96 = 180 g/mol &#10003;</p>
+</div>
+ </div>
+</article>
+
+<!-- B Q2 ix -->
+<article class="qp" data-id="q2-ix">
+ <div class="qn">ix.</div>
+ <div class="qc qa"><p>How nitrogen oxides react with unburned hydrocarbons to form PAN? Give three reactions.</p><span class="mk">[1x3]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Calculate the concentration in g/dm<sup>3</sup> of a solution that contains 0.25 mol of KNO<sub>3</sub> in 1 dm<sup>3</sup> of solution.</p><span class="mk">[03]</span></div>
+ <div class="acol aa">
+<h3>First side: How nitrogen oxides and unburned hydrocarbons form PAN - three reactions &nbsp;[1&times;3]</h3>
+<p><b><u>PAN (peroxyacetyl nitrate)</u></b> is a harmful secondary pollutant of photochemical smog. In sunlight, nitrogen oxides (NO and NO<sub>2</sub>) from car exhausts react with unburned hydrocarbons (volatile organic compounds, VOCs) to form PAN.</p>
+
+<p class="part">Reaction 1: Nitrogen monoxide forms (high temperature in engines or lightning) [1]</p>
+<p class="eq"><b>N<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2NO(g)</b></p>
+
+<p class="part">Reaction 2: Nitrogen monoxide is oxidised to nitrogen dioxide [1]</p>
+<p class="eq"><b>2NO(g) + O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g)</b></p>
+
+<p class="part">Reaction 3: Peroxyacyl radicals (from the hydrocarbons) react with NO<sub>2</sub> to form PAN [1]</p>
+<p>In sunlight, the unburned hydrocarbons are attacked by hydroxyl radicals (OH) and oxygen, forming <b>peroxyacyl radicals</b>, e.g. CH<sub>3</sub>CHO + OH&middot; &rarr; CH<sub>3</sub>CO&middot; + H<sub>2</sub>O, then CH<sub>3</sub>CO&middot; + O<sub>2</sub> &rarr; CH<sub>3</sub>C(O)OO&middot;. These radicals react with nitrogen dioxide:</p>
+<p class="eq"><b>CH<sub>3</sub>C(O)OO&middot; + NO<sub>2</sub> &rarr; CH<sub>3</sub>C(O)OONO<sub>2</sub></b> &nbsp; (PAN)</p>
+<p class="eq">peroxyacyl radical + nitrogen dioxide &rarr; peroxyacetyl nitrate (PAN)</p>
+<p>PAN irritates the eyes (it is a lachrymator), harms breathing and damages plants.</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>a two-line calculation with one fixed answer; the other side has reactions that are hard to get exactly right.</p>
+<h3>OR side: Concentration of KNO<sub>3</sub> in g/dm<sup>3</sup> &nbsp;[3]</h3>
+<div class="calc">
+<p><b>Given data:</b> moles of KNO<sub>3</sub> = 0.25 mol; volume = 1 dm<sup>3</sup>; K = 39, N = 14, O = 16</p>
+<p><b>Step 1: Molar mass of KNO<sub>3</sub></b> = 39 + 14 + 3(16) = 39 + 14 + 48 = <b>101 g/mol</b></p>
+<p><b>Step 2: Mass of KNO<sub>3</sub></b> = number of moles &times; molar mass</p>
+<p>= 0.25 mol &times; 101 g/mol</p>
+<p>= <b>25.25 g</b></p>
+<p><b>Step 3: Concentration (g/dm<sup>3</sup>)</b> = mass of solute in g / volume of solution in dm<sup>3</sup></p>
+<p>= 25.25 g / 1 dm<sup>3</sup></p>
+<p>= <span class="ans">25.25 g/dm<sup>3</sup></span></p>
+<p>(Shortcut check: concentration in g/dm<sup>3</sup> = concentration in mol/dm<sup>3</sup> &times; molar mass = 0.25 &times; 101 = 25.25 g/dm<sup>3</sup>)</p>
+</div>
+ </div>
+</article>
+
+<!-- B Q2 x -->
+<article class="qp" data-id="q2-x">
+ <div class="qn">x.</div>
+ <div class="qc qa"><p>Name two sources of vitamin A and state one of its functions.</p><span class="mk">[1x3]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Write equation of complete combustion of alcohols. Write names of products formed.</p><span class="mk">[2+1]</span></div>
+ <div class="acol aa">
+<h3>First side: Vitamin A - two sources and one function &nbsp;[1&times;3]</h3>
+
+<p class="part">Source 1 [1]</p>
+<p><b><u>Carrots</u></b> (and other yellow/orange vegetables and fruits, such as mangoes, and green leafy vegetables like spinach).</p>
+
+<p class="part">Source 2 [1]</p>
+<p><b><u>Milk, butter, egg yolk and fish liver oil</u></b> (also liver).</p>
+
+<p class="part">Function [1]</p>
+<p>Vitamin A is needed for <b><u>good eyesight, especially vision in dim light (night vision)</u></b>. Its deficiency causes night blindness. (It also keeps the skin healthy.)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>both sides are outside your chapters; this one is short balanced equations and two product names you can copy exactly.</p>
+<h3>OR side: Complete combustion of alcohols &nbsp;[2+1]</h3>
+
+<p class="part">Part 1: Equations [2]</p>
+<p>In a plentiful supply of oxygen, alcohols burn completely with a clean blue flame, giving carbon dioxide and water and releasing heat energy.</p>
+<p>Ethanol:</p>
+<p class="eq"><b>C<sub>2</sub>H<sub>5</sub>OH(l) + 3O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l)</b> &nbsp; + heat</p>
+<p>Methanol:</p>
+<p class="eq"><b>2CH<sub>3</sub>OH(l) + 3O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g) + 4H<sub>2</sub>O(l)</b> &nbsp; + heat</p>
+<p>General equation:</p>
+<p class="eq">C<sub>n</sub>H<sub>2n+1</sub>OH + <sup>3n</sup>&frasl;<sub>2</sub> O<sub>2</sub> &rarr; nCO<sub>2</sub> + (n+1)H<sub>2</sub>O</p>
+
+<p class="part">Part 2: Names of products [1]</p>
+<p>The products are <b><u>carbon dioxide (CO<sub>2</sub>) and water (H<sub>2</sub>O)</u></b>, with heat energy released.</p>
+ </div>
+</article>
+
+<!-- B Q2 xi -->
+<article class="qp" data-id="q2-xi">
+ <div class="qn">xi.</div>
+ <div class="qc qa"><p>How amino acids join together to form a protein? Show with an equation.</p><span class="mk">[03]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>Write the complete balanced chemical equation for the addition of steam to ethene to form ethanol.</p><span class="mk">[03]</span></div>
+ <div class="acol aa">
+<h3>First side: How amino acids join to form a protein &nbsp;[3]</h3>
+<p>Each amino acid has an <b>amino group (&ndash;NH<sub>2</sub>)</b> and a <b>carboxyl group (&ndash;COOH)</b>. The &ndash;COOH group of one amino acid reacts with the &ndash;NH<sub>2</sub> group of the next amino acid. A <b>molecule of water is removed</b> (a <u>condensation reaction</u>) and the two are joined by a <b><u>peptide bond (&ndash;CO&ndash;NH&ndash;)</u></b>, which is an amide linkage.</p>
+<p>Two amino acids form a dipeptide. Many amino acids joined by peptide bonds in a long chain form a polypeptide, i.e. a <b><u>protein</u></b> (a natural polyamide).</p>
+<svg class="mid" viewBox="0 0 520 265" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="62" y1="50" x2="82" y2="50"/><line x1="118" y1="50" x2="138" y2="50"/><line x1="100" y1="62" x2="100" y2="88"/>
+    <line x1="302" y1="50" x2="322" y2="50"/><line x1="358" y1="50" x2="378" y2="50"/><line x1="340" y1="62" x2="340" y2="88"/>
+    <line x1="102" y1="180" x2="122" y2="180"/><line x1="158" y1="180" x2="183" y2="180"/>
+    <line x1="191" y1="168" x2="191" y2="142"/><line x1="199" y1="168" x2="199" y2="142"/>
+    <line x1="207" y1="180" x2="233" y2="180"/><line x1="245" y1="192" x2="245" y2="212"/>
+    <line x1="257" y1="180" x2="282" y2="180"/><line x1="318" y1="180" x2="338" y2="180"/>
+    <line x1="140" y1="192" x2="140" y2="212"/><line x1="300" y1="192" x2="300" y2="212"/>
+  </g>
+  <text x="40" y="50">H&#8322;N</text><text x="100" y="50">CH</text><text x="180" y="50">COOH</text><text x="100" y="100">R</text>
+  <text x="235" y="50">+</text>
+  <text x="280" y="50">H&#8322;N</text><text x="340" y="50">CH</text><text x="420" y="50">COOH</text><text x="342" y="100">R&#8242;</text>
+  <text x="40" y="180" font-size="26">&#8594;</text>
+  <text x="80" y="180">H&#8322;N</text><text x="140" y="180">CH</text><text x="195" y="180">C</text><text x="195" y="128">O</text>
+  <text x="245" y="180">N</text><text x="245" y="224">H</text>
+  <text x="300" y="180">CH</text><text x="378" y="180">COOH</text>
+  <text x="140" y="224">R</text><text x="302" y="224">R&#8242;</text>
+  <text x="440" y="180">+ H&#8322;O</text>
+  <rect x="178" y="163" width="84" height="34" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="220" y="252" font-size="17">peptide bond (&#8211;CO&#8211;NH&#8211;)</text>
+  <text x="100" y="125" font-size="16">amino acid 1</text><text x="340" y="125" font-size="16">amino acid 2</text>
+</svg>
+<p class="eq">amino acid + amino acid &rarr; dipeptide + water &nbsp; (e.g. 2 glycine: 2H<sub>2</sub>NCH<sub>2</sub>COOH &rarr; H<sub>2</sub>NCH<sub>2</sub>CONHCH<sub>2</sub>COOH + H<sub>2</sub>O)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>in your syllabus; one balanced equation with its conditions.</p>
+<h3>OR side: Addition of steam to ethene to form ethanol &nbsp;[3]</h3>
+<p>The addition of steam to an alkene is called <b><u>hydration</u></b> (water is added across the C=C double bond). It is used in industry to make ethanol. Ethene gas and steam are passed over a <b>concentrated phosphoric acid catalyst at 330 &deg;C and 60 atm</b> pressure.</p>
+<p class="eq"><b>C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>O(g) &rarr; C<sub>2</sub>H<sub>5</sub>OH(g)</b> &nbsp; (conc. H<sub>3</sub>PO<sub>4</sub>, 330 &deg;C, 60 atm)</p>
+<p class="eq">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O &rarr; CH<sub>3</sub>&ndash;CH<sub>2</sub>&ndash;OH &nbsp; (ethene + steam &rarr; ethanol)</p>
+<svg class="wide" viewBox="0 0 660 175" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+  <defs><marker id="b-arSt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <g stroke="#000" stroke-width="2">
+    <line x1="72" y1="85" x2="108" y2="85"/><line x1="72" y1="95" x2="108" y2="95"/>
+    <line x1="52" y1="82" x2="34" y2="64"/><line x1="52" y1="98" x2="34" y2="116"/>
+    <line x1="128" y1="82" x2="146" y2="64"/><line x1="128" y1="98" x2="146" y2="116"/>
+    <line x1="230" y1="90" x2="250" y2="90"/><line x1="270" y1="90" x2="290" y2="90"/>
+    <line x1="322" y1="90" x2="398" y2="90" marker-end="url(#b-arSt)"/>
+    <line x1="442" y1="90" x2="463" y2="90"/><line x1="487" y1="90" x2="513" y2="90"/><line x1="537" y1="90" x2="563" y2="90"/><line x1="587" y1="90" x2="608" y2="90"/>
+    <line x1="475" y1="54" x2="475" y2="78"/><line x1="475" y1="102" x2="475" y2="128"/>
+    <line x1="525" y1="54" x2="525" y2="78"/><line x1="525" y1="102" x2="525" y2="128"/>
+  </g>
+  <text x="60" y="90">C</text><text x="120" y="90">C</text>
+  <text x="25" y="55">H</text><text x="25" y="125">H</text><text x="155" y="55">H</text><text x="155" y="125">H</text>
+  <text x="190" y="90">+</text>
+  <text x="220" y="90">H</text><text x="260" y="90">O</text><text x="300" y="90">H</text>
+  <text x="360" y="68" font-size="15">conc. H&#8323;PO&#8324;</text><text x="360" y="112" font-size="15">330 &#176;C, 60 atm</text>
+  <text x="430" y="90">H</text><text x="475" y="90">C</text><text x="525" y="90">C</text><text x="575" y="90">O</text><text x="620" y="90">H</text>
+  <text x="475" y="40">H</text><text x="475" y="140">H</text><text x="525" y="40">H</text><text x="525" y="140">H</text>
+  <text x="90" y="162" font-size="17">ethene</text><text x="260" y="162" font-size="17">steam</text><text x="525" y="166" font-size="17">ethanol</text>
+</svg>
+ </div>
+</article>
+</section>
+
+<section class="sec">
+<h3 class="sec-h">SECTION - C (Marks 20)</h3>
+<p class="sec-i"><span><b>Note:</b> Attempt all questions.</span><span></span></p>
+
+<!-- B Q3 -->
+<article class="qp" data-id="q3">
+ <div class="qn">Q.3</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>Enlist any four petroleum fractions. Also given their uses.</p><span class="mk">[1x4]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>How do the metals react with the following:</p><span class="ql">a. Steam</span><span class="ql">b. oxygen</span><p>(Include one relevant specific chemical equation each)</p><span class="mk">[2+2]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>four "fraction - use" lines, 1 mark each; no equations.</p>
+<h3>First side: Four petroleum fractions and their uses &nbsp;[1&times;4]</h3>
+<p>Petroleum (crude oil) is separated into fractions by <b>fractional distillation</b>. A fraction is a mixture of molecules with similar boiling points.</p>
+<table>
+<tr><th>Fraction</th><th>Use</th></tr>
+<tr><td>1. <b><u>Refinery gas</u></b></td><td>Bottled gas (LPG) for heating and cooking</td></tr>
+<tr><td>2. <b><u>Petrol (gasoline)</u></b></td><td>Fuel for cars and other vehicles</td></tr>
+<tr><td>3. <b><u>Kerosene (paraffin)</u></b></td><td>Jet fuel for aeroplanes</td></tr>
+<tr><td>4. <b><u>Diesel oil (gas oil)</u></b></td><td>Fuel for diesel engines in cars and lorries</td></tr>
+</table>
+<p>(Other accepted: naphtha - chemical feedstock for making chemicals; lubricating oil - lubricants for engines and machines; heavy fuel oil - fuel for ships and central heating; bitumen - roads and roofing.)</p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: How metals react with (a) steam (b) oxygen &nbsp;[2+2]</h3>
+
+<p class="part">(a) Reaction with steam [2]</p>
+<p>Metals just below calcium in the reactivity series (<b>magnesium, aluminium, zinc, iron</b>) do not react with cold water but react with <b>steam</b> to form a <b><u>metal oxide and hydrogen gas</u></b>. Copper, silver and gold do not react with steam.</p>
+<p class="eq">metal + steam &rarr; metal oxide + hydrogen</p>
+<p class="eq"><b>Mg(s) + H<sub>2</sub>O(g) &rarr; MgO(s) + H<sub>2</sub>(g)</b></p>
+<p>magnesium + steam &rarr; magnesium oxide + hydrogen</p>
+
+<p class="part">(b) Reaction with oxygen [2]</p>
+<p>When metals react with oxygen they form <b><u>metal oxides</u></b> (basic oxides). Reactive metals, such as the alkali metals, magnesium and calcium, react readily with oxygen; metals like iron and copper react more slowly; gold does not react. E.g. magnesium burns in oxygen with an intense bright white flame, leaving white ash of magnesium oxide:</p>
+<p class="eq"><b>2Mg(s) + O<sub>2</sub>(g) &rarr; 2MgO(s)</b></p>
+<p>(Also: copper forms black copper(II) oxide: 2Cu(s) + O<sub>2</sub>(g) &rarr; 2CuO(s))</p>
+ </div>
+</article>
+
+<!-- B Q4 -->
+<article class="qp" data-id="q4">
+ <div class="qn">Q.4</div>
+ <div class="qc qa"><p>Classify the following oxides as acidic, basic or amphoteric based on their chemical properties:</p><p>SO<sub>2</sub>, CuO, Al<sub>2</sub>O<sub>3</sub> (Give balanced chemical equations)</p><span class="mk">[2x3]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="badge">Recommended</span><p>In given reaction, if 150g Zn reacts with 200g dil. H<sub>2</sub>SO<sub>4</sub>. (Mr. Zn=63.5 gmol<sup>-1</sup>) Determine:</p><span class="qeq">Zn + H<sub>2</sub>SO<sub>4</sub> &rarr; 2ZnSO<sub>4</sub> + H<sub>2</sub></span><span class="qnote">[printed exactly like this - the "2" before ZnSO<sub>4</sub> is a misprint]</span><span class="ql">a. Limiting Reactant</span><span class="ql">b. Mass of H<sub>2</sub> produced</span><span class="mk">[6]</span></div>
+ <div class="acol aa">
+<h3>First side: Classify SO<sub>2</sub>, CuO and Al<sub>2</sub>O<sub>3</sub> &nbsp;[2&times;3]</h3>
+
+<p class="part">1. SO<sub>2</sub> - acidic oxide [2]</p>
+<p>Sulfur dioxide is the oxide of a non-metal, so it is an <b><u>acidic oxide</u></b>. It dissolves in water to give an acidic solution (sulfurous acid, low pH, turns litmus red), and it reacts with bases to form a salt and water.</p>
+<p class="eq"><b>SO<sub>2</sub>(g) + H<sub>2</sub>O(l) &rarr; H<sub>2</sub>SO<sub>3</sub>(aq)</b></p>
+<p class="eq"><b>SO<sub>2</sub>(g) + 2NaOH(aq) &rarr; Na<sub>2</sub>SO<sub>3</sub>(aq) + H<sub>2</sub>O(l)</b></p>
+
+<p class="part">2. CuO - basic oxide [2]</p>
+<p>Copper(II) oxide is the oxide of a metal, so it is a <b><u>basic oxide</u></b>. It is insoluble in water but dissolves in dilute acid: it neutralises the acid, forming a salt and water.</p>
+<p class="eq"><b>CuO(s) + 2HCl(aq) &rarr; CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</b></p>
+
+<p class="part">3. Al<sub>2</sub>O<sub>3</sub> - amphoteric oxide [2]</p>
+<p>Aluminium oxide is an <b><u>amphoteric oxide</u></b>: it reacts with <b>both acids and bases</b> to produce a salt and water.</p>
+<p>As a base (with hydrochloric acid):</p>
+<p class="eq"><b>Al<sub>2</sub>O<sub>3</sub>(s) + 6HCl(aq) &rarr; 2AlCl<sub>3</sub>(aq) + 3H<sub>2</sub>O(l)</b></p>
+<p>As an acid (with sodium hydroxide, giving sodium aluminate):</p>
+<p class="eq"><b>Al<sub>2</sub>O<sub>3</sub>(s) + 2NaOH(aq) &rarr; 2NaAlO<sub>2</sub>(aq) + H<sub>2</sub>O(l)</b></p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<p class="recwhy"><span class="badge">Recommended</span>two fixed numerical answers; every step and unit is shown below.</p>
+<h3>OR side: Limiting reactant and mass of H<sub>2</sub> &nbsp;[6]</h3>
+<p class="q">150 g Zn reacts with 200 g dil. H<sub>2</sub>SO<sub>4</sub> (Zn = 63.5 g/mol). Determine: a. limiting reactant &nbsp; b. mass of H<sub>2</sub> produced. (The "2" before ZnSO<sub>4</sub> on the paper is a misprint; the equation is 1 : 1.)</p>
+<p>Balanced equation:</p>
+<p class="eq"><b>Zn(s) + H<sub>2</sub>SO<sub>4</sub>(aq) &rarr; ZnSO<sub>4</sub>(aq) + H<sub>2</sub>(g)</b> &nbsp; (mole ratio 1 : 1 : 1 : 1)</p>
+<div class="calc">
+<p><b>Given data:</b> mass of Zn = 150 g; mass of H<sub>2</sub>SO<sub>4</sub> = 200 g; Zn = 63.5 g/mol; H = 1, S = 32, O = 16</p>
+</div>
+
+<p class="part">(a) Limiting reactant [3]</p>
+<div class="calc">
+<p><b>Step 1: Molar masses</b></p>
+<p>Zn = 63.5 g/mol (given)</p>
+<p>H<sub>2</sub>SO<sub>4</sub> = 2(1) + 32 + 4(16) = 2 + 32 + 64 = 98 g/mol</p>
+<p><b>Step 2: Moles of each reactant</b> = mass / molar mass</p>
+<p>Moles of Zn = 150 g / 63.5 g/mol = <b>2.36 mol</b></p>
+<p>Moles of H<sub>2</sub>SO<sub>4</sub> = 200 g / 98 g/mol = <b>2.04 mol</b></p>
+<p><b>Step 3: Compare with the equation</b></p>
+<p>1 mol Zn reacts with 1 mol H<sub>2</sub>SO<sub>4</sub>, so 2.36 mol Zn needs 2.36 mol H<sub>2</sub>SO<sub>4</sub>.</p>
+<p>Only 2.04 mol H<sub>2</sub>SO<sub>4</sub> is present, so H<sub>2</sub>SO<sub>4</sub> is used up first.</p>
+<p>(Or: Zn could make 2.36 mol H<sub>2</sub>; H<sub>2</sub>SO<sub>4</sub> could make only 2.04 mol H<sub>2</sub> - fewer.)</p>
+<p>Limiting reactant = <span class="ans">H<sub>2</sub>SO<sub>4</sub> (sulphuric acid)</span>; zinc is in excess (2.36 &minus; 2.04 = 0.32 mol Zn left over).</p>
+</div>
+
+<p class="part">(b) Mass of H<sub>2</sub> produced [3]</p>
+<div class="calc">
+<p>The limiting reactant decides the amount of product.</p>
+<p>From the equation: 1 mol H<sub>2</sub>SO<sub>4</sub> &rarr; 1 mol H<sub>2</sub></p>
+<p>So 2.04 mol H<sub>2</sub>SO<sub>4</sub> &rarr; <b>2.04 mol H<sub>2</sub></b></p>
+<p>Molar mass of H<sub>2</sub> = 2(1) = 2 g/mol</p>
+<p>Mass of H<sub>2</sub> = number of moles &times; molar mass</p>
+<p>= 2.04 mol &times; 2 g/mol</p>
+<p>= <span class="ans">4.08 g of hydrogen</span></p>
+</div>
+ </div>
+</article>
+
+<!-- B Q5 -->
+<article class="qp" data-id="q5">
+ <div class="qn">Q.5</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>C= 38.71%, H = 9.68% O = 51.61%</p><p>Calculate the empirical and molecular formulas of given compound from the given data if its Molar Mass is 62 g/mol.</p><span class="mk">[06]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><span class="ql">a. What does the rate of reaction mean? How it can be measured?</span><span class="ql">b. Calculate the rate of reaction between 5 and 20 sec in given graph.</span><span class="ql">c. What does the horizontal line at the end of graph indicate? Explain.</span><span class="mk">[2x3]</span><span class="qnote">[Graph "Conc. vs time": y = Product Conc. (mol/dm<sup>3</sup>) 0-50, x = Time (sec) 0-25. Straight line from 0 at 0 s up to 40 at 20 s, then flat at 40. Dashed guide lines mark 10 mol/dm<sup>3</sup> at 5 s and 40 at 20 s.]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>a set method with two fixed answers (CH<sub>3</sub>O and C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>); every step is shown.</p>
+<h3>First side: Empirical and molecular formula from percentages &nbsp;[6]</h3>
+
+<p class="part">Part 1: Empirical formula [4]</p>
+<p>Take 100 g of the compound, so the percentages become masses in grams. C = 12, H = 1, O = 16.</p>
+<table>
+<tr><th>Step</th><th>C</th><th>H</th><th>O</th></tr>
+<tr><td>Mass in 100 g</td><td>38.71 g</td><td>9.68 g</td><td>51.61 g</td></tr>
+<tr><td>Moles = mass / A<sub>r</sub></td><td>38.71 / 12 = 3.23 mol</td><td>9.68 / 1 = 9.68 mol</td><td>51.61 / 16 = 3.23 mol</td></tr>
+<tr><td>Divide by smallest (3.23)</td><td>3.23 / 3.23 = 1</td><td>9.68 / 3.23 = 3</td><td>3.23 / 3.23 = 1</td></tr>
+<tr><td>Whole-number ratio</td><td>1</td><td>3</td><td>1</td></tr>
+</table>
+<p>Empirical formula = <span class="ans">CH<sub>3</sub>O</span></p>
+
+<p class="part">Part 2: Molecular formula [2]</p>
+<div class="calc">
+<p>Empirical formula mass of CH<sub>3</sub>O = 12 + 3(1) + 16 = <b>31 g/mol</b></p>
+<p>n = molar mass / empirical formula mass</p>
+<p>= 62 g/mol / 31 g/mol = <b>2</b></p>
+<p>Molecular formula = n &times; (empirical formula) = 2 &times; (CH<sub>3</sub>O)</p>
+<p>= <span class="ans">C<sub>2</sub>H<sub>6</sub>O<sub>2</sub></span></p>
+<p>Check: 2(12) + 6(1) + 2(16) = 24 + 6 + 32 = 62 g/mol &#10003;</p>
+</div>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Rate of reaction from the graph &nbsp;[2&times;3]</h3>
+<svg class="mid" viewBox="0 0 580 410" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="17">
+  <defs><marker id="b-arGr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <line x1="80" y1="330" x2="80" y2="30" stroke="#000" stroke-width="2" marker-end="url(#b-arGr)"/>
+  <line x1="80" y1="330" x2="560" y2="330" stroke="#000" stroke-width="2" marker-end="url(#b-arGr)"/>
+  <g stroke="#000" stroke-width="1">
+    <line x1="74" y1="274" x2="80" y2="274"/><line x1="74" y1="218" x2="80" y2="218"/><line x1="74" y1="162" x2="80" y2="162"/><line x1="74" y1="106" x2="80" y2="106"/><line x1="74" y1="50" x2="80" y2="50"/>
+    <line x1="170" y1="330" x2="170" y2="336"/><line x1="260" y1="330" x2="260" y2="336"/><line x1="350" y1="330" x2="350" y2="336"/><line x1="440" y1="330" x2="440" y2="336"/><line x1="530" y1="330" x2="530" y2="336"/>
+  </g>
+  <g text-anchor="end"><text x="68" y="336">0</text><text x="68" y="280">10</text><text x="68" y="224">20</text><text x="68" y="168">30</text><text x="68" y="112">40</text><text x="68" y="56">50</text></g>
+  <g text-anchor="middle"><text x="170" y="356">5</text><text x="260" y="356">10</text><text x="350" y="356">15</text><text x="440" y="356">20</text><text x="530" y="356">25</text></g>
+  <g stroke="#000" stroke-width="1.5" stroke-dasharray="6,4" fill="none">
+    <polyline points="170,330 170,274 80,274"/>
+    <polyline points="440,330 440,106 80,106"/>
+  </g>
+  <polyline points="80,330 440,106 530,106" fill="none" stroke="#000" stroke-width="3"/>
+  <text x="320" y="392" text-anchor="middle">Time (s)</text>
+  <text x="22" y="190" text-anchor="middle" transform="rotate(-90 22 190)">Product conc. (mol/dm&#179;)</text>
+  <text x="485" y="76" text-anchor="middle" font-size="15">horizontal:</text>
+  <text x="485" y="92" text-anchor="middle" font-size="15">reaction stopped</text>
+</svg>
+
+<p class="part">(a) Meaning of rate of reaction and how it is measured [2]</p>
+<p>The <b><u>rate of reaction</u></b> is the <b>speed at which a reaction takes place</b>.</p>
+<p>It is measured by finding <b>the quantity of a reactant used or the quantity of a product formed over a period of time</b>:</p>
+<p class="eq">Mean rate = quantity of reactant used / time taken &nbsp;&nbsp; or &nbsp;&nbsp; quantity of product formed / time taken</p>
+<p>The quantity can be followed as a mass in g (loss in mass on a balance as a gas escapes), a volume of gas in cm<sup>3</sup> (gas syringe), a concentration or amount in mol, and time in seconds (stopwatch); so the units are g/s, cm<sup>3</sup>/s, mol/s or mol/dm<sup>3</sup>/s.</p>
+
+<p class="part">(b) Rate between 5 s and 20 s [2]</p>
+<div class="calc">
+<p>From the graph: at 5 s, product concentration = 10 mol/dm<sup>3</sup>; at 20 s, product concentration = 40 mol/dm<sup>3</sup></p>
+<p>Rate = change in concentration / change in time</p>
+<p>= (40 &minus; 10) mol/dm<sup>3</sup> / (20 &minus; 5) s</p>
+<p>= 30 mol/dm<sup>3</sup> / 15 s</p>
+<p>= <span class="ans">2 mol/dm<sup>3</sup>/s</span> &nbsp; (2 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>)</p>
+</div>
+
+<p class="part">(c) Horizontal line at the end [2]</p>
+<p>The horizontal (flat) line after 20 s shows that <b><u>the reaction has stopped (it is complete)</u></b>.</p>
+<p>Explanation: one reactant (the limiting reactant) has been <b>completely used up</b>, so <b>no more product forms</b>. The product concentration stays constant at <b>40 mol/dm<sup>3</sup></b>, the slope (gradient) of the line is zero, so the <b>rate is zero</b>.</p>
+ </div>
+</article>
+
+<!-- B Q6 -->
+<article class="qp" data-id="q6">
+ <div class="qn">Q.6</div>
+ <div class="qc qa"><span class="badge">Recommended</span><p>What happens during the electrolysis of dilute copper sulphate using copper electrodes? Also give the equations of chemical reactions occurring at both electrodes.</p><span class="mk">[2+2]</span></div>
+ <div class="or"><span>OR</span></div>
+ <div class="qc qb"><p>Describe the formation of a polyamide from a dicarboxylic acid and a diamine. Include a general equation and the type of linkage formed.</p><span class="mk">[2+2]</span></div>
+ <div class="acol aa">
+<p class="recwhy"><span class="badge">Recommended</span>in your syllabus; two short half-equations and fixed observations (the other side is outside your chapters).</p>
+<h3>First side: Electrolysis of dilute copper sulphate with copper electrodes &nbsp;[2+2]</h3>
+
+<p class="part">Part 1: What happens [2]</p>
+<ul>
+<li>Ions present: Cu<sup>2+</sup> and SO<sub>4</sub><sup>2&minus;</sup> (from copper sulphate), H<sup>+</sup> and OH<sup>&minus;</sup> (from water).</li>
+<li>At the <b>copper anode (+)</b>, copper atoms lose electrons and go into solution as Cu<sup>2+</sup> ions, so the <b><u>anode dissolves and loses mass</u></b>. No oxygen is given off.</li>
+<li>At the <b>copper cathode (&minus;)</b>, Cu<sup>2+</sup> ions gain electrons (preferential discharge: Cu<sup>2+</sup> rather than H<sup>+</sup>), so <b><u>copper is deposited and the cathode gains mass</u></b>.</li>
+<li>Copper is transferred from the anode to the cathode. The <b>blue colour of the solution stays the same</b>, because copper enters the solution at the anode as fast as it leaves at the cathode. (This is used to purify copper.)</li>
+</ul>
+<svg class="mid" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="17">
+  <defs><marker id="b-arCu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <line x1="295" y1="38" x2="295" y2="82" stroke="#000" stroke-width="3"/>
+  <line x1="315" y1="50" x2="315" y2="70" stroke="#000" stroke-width="6"/>
+  <text x="283" y="30" text-anchor="middle" font-size="20">+</text>
+  <text x="327" y="30" text-anchor="middle" font-size="22">&#8722;</text>
+  <text x="305" y="104" text-anchor="middle">battery</text>
+  <polyline points="295,60 180,60 180,150" fill="none" stroke="#000" stroke-width="2"/>
+  <polyline points="315,60 440,60 440,150" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="180" y1="135" x2="180" y2="92" stroke="#000" stroke-width="2" marker-end="url(#b-arCu)"/>
+  <text x="160" y="118" text-anchor="middle">e&#8315;</text>
+  <line x1="440" y1="85" x2="440" y2="130" stroke="#000" stroke-width="2" marker-end="url(#b-arCu)"/>
+  <text x="460" y="112" text-anchor="middle">e&#8315;</text>
+  <polyline points="120,185 120,360 500,360 500,185" fill="none" stroke="#000" stroke-width="3"/>
+  <line x1="122" y1="210" x2="498" y2="210" stroke="#000" stroke-width="1" stroke-dasharray="6,4"/>
+  <rect x="166" y="150" width="28" height="180" fill="#fff" stroke="#000" stroke-width="2"/>
+  <rect x="432" y="150" width="16" height="180" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="160" y="140" text-anchor="end">copper anode (+)</text>
+  <text x="456" y="140" text-anchor="start">copper cathode (&#8722;)</text>
+  <text x="312" y="262" text-anchor="middle">Cu&#178;&#8314;</text>
+  <line x1="205" y1="280" x2="420" y2="280" stroke="#000" stroke-width="2" marker-end="url(#b-arCu)"/>
+  <line x1="508" y1="262" x2="480" y2="290" stroke="#000" stroke-width="1"/>
+  <text x="512" y="232" text-anchor="start">electrolyte:</text>
+  <text x="512" y="254" text-anchor="start">dilute copper(II)</text>
+  <text x="512" y="276" text-anchor="start">sulphate solution</text>
+  <text x="512" y="298" text-anchor="start">(blue)</text>
+  <text x="180" y="392" text-anchor="middle">anode dissolves (gets thinner)</text>
+  <text x="440" y="392" text-anchor="middle">copper deposits (gets thicker)</text>
+</svg>
+
+<p class="part">Part 2: Equations at the electrodes [2]</p>
+<p><u>At the anode (+), oxidation:</u></p>
+<p class="eq"><b>Cu(s) &rarr; Cu<sup>2+</sup>(aq) + 2e<sup>&minus;</sup></b></p>
+<p><u>At the cathode (&minus;), reduction:</u></p>
+<p class="eq"><b>Cu<sup>2+</sup>(aq) + 2e<sup>&minus;</sup> &rarr; Cu(s)</b></p>
+ </div>
+ <div class="vr"></div>
+ <div class="acol ab">
+<h3>OR side: Formation of a polyamide &nbsp;[2+2]</h3>
+
+<p class="part">Part 1: Description [2]</p>
+<ul>
+<li>A <b>dicarboxylic acid</b> has a &ndash;COOH group at each end; a <b>diamine</b> has an &ndash;NH<sub>2</sub> group at each end.</li>
+<li>The &ndash;COOH group of the acid reacts with the &ndash;NH<sub>2</sub> group of the diamine; the &ndash;OH from the acid and an &ndash;H from the amine are <b>removed as a molecule of water</b>.</li>
+<li>Because each monomer has two reacting groups, the reaction repeats at both ends, joining the monomers alternately into a long chain. This is <b><u>condensation polymerisation</u></b> (a small molecule, water, is lost at every link).</li>
+<li>Example: hexanedioic acid + 1,6-diaminohexane &rarr; <b>nylon (nylon-6,6)</b>.</li>
+</ul>
+
+<p class="part">Part 2: General equation and linkage [2]</p>
+<p class="eq">n HOOC&ndash;R&ndash;COOH + n H<sub>2</sub>N&ndash;R&prime;&ndash;NH<sub>2</sub> &rarr; [&ndash;OC&ndash;R&ndash;CO&ndash;NH&ndash;R&prime;&ndash;NH&ndash;]<sub>n</sub> + 2n H<sub>2</sub>O</p>
+<svg class="mid" viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" dominant-baseline="central">
+  <g stroke="#000" stroke-width="2">
+    <line x1="66" y1="60" x2="84" y2="60"/><line x1="106" y1="60" x2="124" y2="60"/><line x1="146" y1="60" x2="164" y2="60"/><line x1="186" y1="60" x2="204" y2="60"/>
+    <line x1="91" y1="48" x2="91" y2="28"/><line x1="99" y1="48" x2="99" y2="28"/>
+    <line x1="171" y1="48" x2="171" y2="28"/><line x1="179" y1="48" x2="179" y2="28"/>
+    <line x1="326" y1="60" x2="344" y2="60"/><line x1="366" y1="60" x2="384" y2="60"/><line x1="410" y1="60" x2="428" y2="60"/><line x1="451" y1="60" x2="469" y2="60"/>
+    <line x1="355" y1="72" x2="355" y2="92"/><line x1="440" y1="72" x2="440" y2="92"/>
+    <line x1="70" y1="190" x2="88" y2="190"/><line x1="111" y1="190" x2="129" y2="190"/><line x1="151" y1="190" x2="169" y2="190"/><line x1="191" y1="190" x2="209" y2="190"/>
+    <line x1="231" y1="190" x2="249" y2="190"/><line x1="275" y1="190" x2="293" y2="190"/><line x1="316" y1="190" x2="334" y2="190"/>
+    <line x1="96" y1="178" x2="96" y2="158"/><line x1="104" y1="178" x2="104" y2="158"/>
+    <line x1="176" y1="178" x2="176" y2="158"/><line x1="184" y1="178" x2="184" y2="158"/>
+    <line x1="220" y1="202" x2="220" y2="222"/><line x1="305" y1="202" x2="305" y2="222"/>
+  </g>
+  <text x="20" y="60">n</text><text x="50" y="60">HO</text><text x="95" y="60">C</text><text x="95" y="18">O</text><text x="135" y="60">R</text>
+  <text x="175" y="60">C</text><text x="175" y="18">O</text><text x="222" y="60">OH</text>
+  <text x="260" y="60">+</text>
+  <text x="290" y="60">n</text><text x="315" y="60">H</text><text x="355" y="60">N</text><text x="355" y="104">H</text><text x="397" y="60">R&#8242;</text>
+  <text x="440" y="60">N</text><text x="440" y="104">H</text><text x="480" y="60">H</text>
+  <text x="135" y="122" font-size="15">dicarboxylic acid</text><text x="397" y="122" font-size="15">diamine</text>
+  <text x="30" y="190" font-size="26">&#8594;</text>
+  <text x="62" y="190" font-size="44">[</text>
+  <text x="100" y="190">C</text><text x="100" y="148">O</text><text x="140" y="190">R</text><text x="180" y="190">C</text><text x="180" y="148">O</text>
+  <text x="220" y="190">N</text><text x="220" y="234">H</text><text x="262" y="190">R&#8242;</text><text x="305" y="190">N</text><text x="305" y="234">H</text>
+  <text x="344" y="190" font-size="44">]</text><text x="360" y="212" font-size="17">n</text>
+  <text x="440" y="190">+ 2n H&#8322;O</text>
+  <rect x="166" y="174" width="68" height="32" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="200" y="262" font-size="17">amide linkage (&#8211;CO&#8211;NH&#8211;)</text>
+</svg>
+<p>The linkage formed is the <b><u>amide linkage, &ndash;CO&ndash;NH&ndash;</u></b> (the same link as the peptide bond in proteins), so the polymer is called a <b>polyamide</b>.</p>
+ </div>
+</article>
+</section>
+</section>
+
+</main>
+
+<div class="zoom" id="zoom" aria-hidden="true">
+ <button class="zoom-x" id="zoomx" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+ <div class="zoom-in" id="zoomin"></div>
+</div>
+
+<script>
+(function(){
+  var mem={}, ls=null;
+  try{ls=window.localStorage;ls.setItem('chemOB.t','1');ls.removeItem('chemOB.t');}catch(e){ls=null;}
+  function get(k,d){try{var v=ls?ls.getItem(k):mem[k];return v==null?d:JSON.parse(v);}catch(e){return d;}}
+  function put(k,v){var s=JSON.stringify(v);mem[k]=s;if(ls){try{ls.setItem(k,s);}catch(e){}}}
+  var root=document.documentElement;
+  var ICON_CHEV='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var ICON_TICK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var ICON_ZOOM='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>';
+
+  /* theme */
+  var themeBtn=document.getElementById('themebtn');
+  function syncTheme(){var d=root.getAttribute('data-theme')==='dark';themeBtn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');themeBtn.title=d?'Light mode':'Dark mode';}
+  themeBtn.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);put('chemOB.theme',t);syncTheme();});
+  syncTheme();
+
+  /* parts: controls */
+  var parts=[].slice.call(document.querySelectorAll('.qp'));
+  parts.forEach(function(qp,i){
+    var paper=qp.closest('.paper').getAttribute('data-paper');
+    qp.setAttribute('data-paper',paper);
+    var ctl=document.createElement('div');ctl.className='ctl';
+    var rv=document.createElement('button');rv.type='button';rv.className='reveal';
+    var aid='ans-'+paper+'-'+qp.getAttribute('data-id');
+    var answers=qp.querySelectorAll('.acol');
+    for(var j=0;j<answers.length;j++){answers[j].id=aid+'-'+j;}
+    rv.setAttribute('aria-controls',[].map.call(answers,function(a){return a.id;}).join(' '));
+    rv.setAttribute('aria-expanded','false');
+    rv.innerHTML=ICON_CHEV+'<span>Show answers</span>';
+    var dn=document.createElement('button');dn.type='button';dn.className='done';
+    dn.innerHTML='<span class="box">'+ICON_TICK+'</span><span>Copied</span>';
+    dn.setAttribute('aria-pressed','false');
+    var label=qp.querySelector('.qn').textContent.trim();
+    dn.setAttribute('aria-label','Mark part '+label+' as copied');
+    ctl.appendChild(rv);ctl.appendChild(dn);
+    var firstAns=qp.querySelector('.acol');
+    qp.insertBefore(ctl,firstAns);
+    rv.addEventListener('click',function(){
+      var open=!qp.classList.contains('open');
+      setOpen(qp,open);
+      if(!open){var r=qp.getBoundingClientRect();if(r.top<0){qp.scrollIntoView({block:'start'});window.scrollBy(0,-70);}}
+      syncAll();
+    });
+    dn.addEventListener('click',function(){
+      var set=get('chemOB.done.'+paper,[]),id=qp.getAttribute('data-id'),k=set.indexOf(id);
+      if(k<0)set.push(id);else set.splice(k,1);
+      put('chemOB.done.'+paper,set);paintDone();
+    });
+  });
+  function setOpen(qp,open){
+    qp.classList.toggle('open',open);
+    var rv=qp.querySelector('.reveal');
+    rv.setAttribute('aria-expanded',open?'true':'false');
+    rv.lastChild.textContent=open?'Hide answers':'Show answers';
+  }
+
+  /* figures and tables: wrap, tap to enlarge */
+  var zoom=document.getElementById('zoom'),zin=document.getElementById('zoomin'),zx=document.getElementById('zoomx'),lastFocus=null;
+  function openZoom(node){lastFocus=document.activeElement;zin.innerHTML='';var c=node.cloneNode(true);zin.appendChild(c);zoom.classList.add('on');zoom.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';zx.focus();}
+  function closeZoom(){zoom.classList.remove('on');zoom.setAttribute('aria-hidden','true');zin.innerHTML='';document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+  zx.addEventListener('click',closeZoom);
+  zoom.addEventListener('click',function(e){if(e.target===zoom)closeZoom();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&zoom.classList.contains('on'))closeZoom();});
+  [].slice.call(document.querySelectorAll('.acol svg, .acol table')).forEach(function(el){
+    var isT=el.tagName.toLowerCase()==='table';
+    var wrap=document.createElement('div');wrap.className=isT?'tbl':'fig';
+    el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+    var b=document.createElement('button');b.type='button';b.className='zhint';
+    b.innerHTML=ICON_ZOOM+'<span>'+(isT?'Enlarge table':'Enlarge drawing')+'</span>';
+    wrap.parentNode.insertBefore(b,wrap.nextSibling);
+    b.addEventListener('click',function(){openZoom(el);});
+    if(!isT)wrap.addEventListener('click',function(){openZoom(el);});
+  });
+
+  /* papers */
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var papers=[].slice.call(document.querySelectorAll('.paper'));
+  var cur=get('chemOB.paper','sendup');
+  if(!document.getElementById('p-'+cur))cur='sendup';
+  function showPaper(p){
+    cur=p;put('chemOB.paper',p);
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-paper')===p?'true':'false');t.tabIndex=t.getAttribute('data-paper')===p?0:-1;});
+    papers.forEach(function(s){s.hidden=s.getAttribute('data-paper')!==p;});
+    paintDone();syncAll();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){showPaper(t.getAttribute('data-paper'));});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();showPaper(n.getAttribute('data-paper'));}});
+  });
+
+  /* done count */
+  var countEl=document.getElementById('count');
+  function curParts(){return parts.filter(function(q){return q.getAttribute('data-paper')===cur;});}
+  function paintDone(){
+    var set=get('chemOB.done.'+cur,[]),list=curParts(),n=0;
+    list.forEach(function(qp){var on=set.indexOf(qp.getAttribute('data-id'))>=0;if(on)n++;qp.classList.toggle('is-done',on);qp.querySelector('.done').setAttribute('aria-pressed',on?'true':'false');});
+    countEl.innerHTML=list.length?'<b>'+n+'</b> / '+list.length+' copied':'Not ready yet';
+  }
+
+  /* open all / close all */
+  var allBtn=document.getElementById('allbtn');
+  function syncAll(){
+    var list=curParts(),anyClosed=list.some(function(q){return !q.classList.contains('open');});
+    allBtn.disabled=!list.length;
+    allBtn.querySelector('.lbl').textContent=anyClosed?'Open all':'Close all';
+    allBtn.setAttribute('aria-label',anyClosed?'Open all answers':'Close all answers');
+    allBtn.querySelector('svg').style.transform=anyClosed?'':'rotate(180deg)';
+  }
+  allBtn.addEventListener('click',function(){
+    var list=curParts(),anyClosed=list.some(function(q){return !q.classList.contains('open');});
+    list.forEach(function(q){setOpen(q,anyClosed);});syncAll();
+  });
+
+  showPaper(cur);
+})();
+</script>
+</body>
+</html>
